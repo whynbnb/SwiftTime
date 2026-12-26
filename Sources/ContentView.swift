@@ -24,17 +24,11 @@ struct ContentView: View {
                     }
                     .tag(0)
 
-                lifeYearsTab
+                LifeTabView()
                     .tabItem {
-                        Label(settings.t(.lifeInYears), systemImage: "calendar")
+                        Label(settings.t(.life), systemImage: "calendar")
                     }
                     .tag(1)
-
-                lifeWeeksTab
-                    .tabItem {
-                        Label(settings.t(.lifeInWeeks), systemImage: "square.grid.3x3.fill")
-                    }
-                    .tag(2)
 
                 ForebruaryView()
                     .tabItem {
@@ -91,24 +85,6 @@ struct ContentView: View {
             }
             .padding(40)
         }
-    }
-
-    private var lifeYearsTab: some View {
-        ScrollView {
-            LifeYearsGridView(
-                totalYears: settings.expectedLifespan,
-                yearsLived: timeData.yearsLived
-            )
-            .frame(maxWidth: .infinity)
-            .padding(40)
-        }
-    }
-
-    private var lifeWeeksTab: some View {
-        LifeWeeksGridView(
-            totalWeeks: timeData.totalWeeksInLife,
-            weeksLived: timeData.weeksLived
-        )
     }
 
     private var headerView: some View {

@@ -52,19 +52,30 @@ final class AppSettings: ObservableObject {
         }
     }
 
+    /// Sub-view of the Life tab (years or weeks), persisted separately.
+    @Published var lifeView: LifeView {
+        didSet {
+            defaults.set(lifeView.rawValue, forKey: Keys.lifeView)
+        }
+    }
+
     /// Last selected main tab, restored on the next launch.
     @Published var selectedTab: Int {
         didSet {
-            let clamped = min(max(selectedTab, 0), 4)
-            if clamped != selectedTab {
-                selectedTab = clamped
+            let resolved = Self.allowedTabs.contains(selectedTab) ? selectedTab : 0
+            if resolved != selectedTab {
+                selectedTab = resolved
                 return
             }
-            defaults.set(clamped, forKey: Keys.selectedTab)
+            defaults.set(resolved, forKey: Keys.selectedTab)
         }
     }
 
     private let defaults: UserDefaults
+
+    /// Tab tags in use. Tag 2 belonged to the former standalone Weeks tab and
+    /// is migrated to the combined Life tab in `init`.
+    private static let allowedTabs: Set<Int> = [0, 1, 3, 4]
 
     private enum Keys {
         static let birthDate = "swifttime.birthDate"
@@ -74,6 +85,7 @@ final class AppSettings: ObservableObject {
         static let weekStart = "swifttime.weekStart"
         static let showLifeMilestones = "swifttime.showLifeMilestones"
         static let selectedTab = "swifttime.selectedTab"
+        static let lifeView = "swifttime.life.view"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -99,7 +111,18 @@ final class AppSettings: ObservableObject {
         theme = AppTheme(rawValue: defaults.string(forKey: Keys.theme) ?? "") ?? .system
         weekStart = WeekStart(rawValue: defaults.string(forKey: Keys.weekStart) ?? "") ?? .sunday
         showLifeMilestones = defaults.object(forKey: Keys.showLifeMilestones) as? Bool ?? true
-        selectedTab = min(max(defaults.object(forKey: Keys.selectedTab) as? Int ?? 0, 0), 4)
+
+        let savedTab = defaults.object(forKey: Keys.selectedTab) as? Int ?? 0
+        if savedTab == 2 {
+            // The old standalone "Life in Weeks" tab now lives inside Life.
+            selectedTab = 1
+            lifeView = .weeks
+            defaults.set(1, forKey: Keys.selectedTab)
+            defaults.set(LifeView.weeks.rawValue, forKey: Keys.lifeView)
+        } else {
+            selectedTab = Self.allowedTabs.contains(savedTab) ? savedTab : 0
+            lifeView = LifeView(rawValue: defaults.string(forKey: Keys.lifeView) ?? "") ?? .years
+        }
     }
 
     /// Keeps the birth date at the start of a calendar day and never in the future.

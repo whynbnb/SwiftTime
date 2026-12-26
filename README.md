@@ -32,12 +32,12 @@
 ## Features
 
 - Year, month, week and day progress at a glance
-- **Life in Years** and **Life in Weeks** grids; hover a square to highlight it and read its dates
+- **Life** tab with **Life in Years** and **Life in Weeks** sub-views; hover a square to highlight it and read its dates
 - Optional Chinese age milestones (三十而立 … 百岁期颐) as colors; the legend respects your expected lifespan
 - **Forebruary**-style perpetual calendar: drag the month window freely, release to snap to the nearest month, live month recognition, clickable chips for months sharing a position, and direct year/month switching
 - **Text Calendar**: copyable plain-text calendars in nine styles (double/single box, rounded, heavy, minimal, pure ASCII, typewriter, circled, sans-serif), with day / month / year controls, date details (single-line or multiline) and Markdown code block export (inspired by Namecheap's Unicode Calendar Generator)
 - Language: System / 中文 / English. Theme: System / Light / Dark. Week starts on Sunday or Monday
-- Remembers the selected tab, Forebruary year, month and window position, and the text calendar date, style and options
+- Remembers the selected tab and Life sub-view, Forebruary year, month and window position, and the text calendar date, style and options
 
 ## Build
 

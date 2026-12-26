@@ -20,16 +20,12 @@ struct LifeWeeksGridView: View {
             // fit the grid into whatever is left so a 100-year lifespan still
             // fits in the default window.
             let legendReserve: CGFloat = settings.showLifeMilestones ? 92 : 26
-            let chrome: CGFloat = 60 + 48 + 26 + 16 + legendReserve
+            let chrome: CGFloat = 60 + 32 + 16 + legendReserve
             let heightCell = (geometry.size.height - chrome - CGFloat(rows - 1) * spacing) / CGFloat(rows)
             let widthCell = (geometry.size.width - 60 - CGFloat(columns - 1) * spacing) / CGFloat(columns)
             let cell = max(3, min(maxSquareSize, heightCell, widthCell))
 
             VStack(spacing: 16) {
-                Text(settings.t(.lifeInWeeks))
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundColor(.primary)
-
                 Text(hoveredWeek.flatMap(weekTooltip) ?? settings.t(.lifeWeeksSubtitle))
                     .font(.system(size: 13))
                     .foregroundColor(hoveredWeek == nil ? .primary.opacity(0.6) : .primary.opacity(0.9))

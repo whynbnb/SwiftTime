@@ -22,10 +22,6 @@ struct LifeYearsGridView: View {
 
     var body: some View {
         VStack(alignment: .center, spacing: 20) {
-            Text(settings.t(.lifeInYears))
-                .font(.system(size: 22, weight: .semibold))
-                .foregroundColor(.primary)
-
             Text(hoveredYear.flatMap(yearTooltip) ?? settings.t(.lifeYearsSubtitle))
                 .font(.system(size: 13))
                 .foregroundColor(hoveredYear == nil ? .primary.opacity(0.6) : .primary.opacity(0.9))

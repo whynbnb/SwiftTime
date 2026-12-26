@@ -56,6 +56,15 @@ enum AppTheme: String, CaseIterable, Identifiable {
     }
 }
 
+// MARK: - Life grid view
+
+enum LifeView: String, CaseIterable, Identifiable {
+    case years
+    case weeks
+
+    var id: String { rawValue }
+}
+
 // MARK: - Week start
 
 enum WeekStart: String, CaseIterable, Identifiable {
@@ -78,6 +87,7 @@ enum WeekStart: String, CaseIterable, Identifiable {
 enum LocalizedKey: String {
     // Tabs
     case overview
+    case life
     case lifeInYears
     case lifeInWeeks
     case forebruary
@@ -196,6 +206,7 @@ enum L10n {
 
     private static let english: [LocalizedKey: String] = [
         .overview: "Overview",
+        .life: "Life",
         .lifeInYears: "Life in Years",
         .lifeInWeeks: "Life in Weeks",
         .forebruary: "Forebruary",
@@ -297,6 +308,7 @@ enum L10n {
 
     private static let chinese: [LocalizedKey: String] = [
         .overview: "总览",
+        .life: "人生",
         .lifeInYears: "人生年表",
         .lifeInWeeks: "人生周表",
         .forebruary: "万年历",
