@@ -50,7 +50,7 @@ final class AppSettings: ObservableObject {
     /// Last selected main tab, restored on the next launch.
     @Published var selectedTab: Int {
         didSet {
-            let clamped = min(max(selectedTab, 0), 3)
+            let clamped = min(max(selectedTab, 0), 4)
             if clamped != selectedTab {
                 selectedTab = clamped
                 return
@@ -89,7 +89,7 @@ final class AppSettings: ObservableObject {
         theme = AppTheme(rawValue: defaults.string(forKey: Keys.theme) ?? "") ?? .system
         weekStart = WeekStart(rawValue: defaults.string(forKey: Keys.weekStart) ?? "") ?? .sunday
         showLifeMilestones = defaults.object(forKey: Keys.showLifeMilestones) as? Bool ?? true
-        selectedTab = min(max(defaults.object(forKey: Keys.selectedTab) as? Int ?? 0, 0), 3)
+        selectedTab = min(max(defaults.object(forKey: Keys.selectedTab) as? Int ?? 0, 0), 4)
     }
 
     var timeData: TimeData {

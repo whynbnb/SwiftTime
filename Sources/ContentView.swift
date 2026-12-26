@@ -41,6 +41,12 @@ struct ContentView: View {
                         Label(settings.t(.forebruary), systemImage: "calendar.badge.clock")
                     }
                     .tag(3)
+
+                TextCalendarView()
+                    .tabItem {
+                        Label(settings.t(.textCalendar), systemImage: "doc.plaintext")
+                    }
+                    .tag(4)
             }
             .id(settings.language)
         }

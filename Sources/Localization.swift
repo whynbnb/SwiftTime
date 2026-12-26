@@ -81,6 +81,7 @@ enum LocalizedKey: String {
     case lifeInYears
     case lifeInWeeks
     case forebruary
+    case textCalendar
 
     // Overview
     case today
@@ -128,6 +129,22 @@ enum LocalizedKey: String {
     case nextYear
     case goToToday
 
+    // Text calendar
+    case textCalendarSubtitle
+    case dayLabel
+    case monthLabel
+    case yearLabel
+    case styleLabel
+    case calendarStyleDoubleBox
+    case calendarStyleSingleBox
+    case calendarStyleTypewriter
+    case calendarStyleCircled
+    case calendarStyleSansSerif
+    case calendarCopy
+    case calendarCopied
+    case calendarHint
+    case calendarCredit
+
     // Calendar settings
     case weekStart
     case weekStartSunday
@@ -171,6 +188,7 @@ enum L10n {
         .lifeInYears: "Life in Years",
         .lifeInWeeks: "Life in Weeks",
         .forebruary: "Forebruary",
+        .textCalendar: "Text Calendar",
 
         .today: "Today",
         .thisWeek: "This Week",
@@ -238,6 +256,21 @@ enum L10n {
         .previousYear: "Previous year",
         .nextYear: "Next year",
         .goToToday: "Go to today",
+
+        .textCalendarSubtitle: "Plain-text Unicode calendars you can copy anywhere",
+        .dayLabel: "Day",
+        .monthLabel: "Month",
+        .yearLabel: "Year",
+        .styleLabel: "Style",
+        .calendarStyleDoubleBox: "Double Box",
+        .calendarStyleSingleBox: "Single Box",
+        .calendarStyleTypewriter: "Typewriter",
+        .calendarStyleCircled: "Circled",
+        .calendarStyleSansSerif: "Sans-serif",
+        .calendarCopy: "Copy",
+        .calendarCopied: "Copied",
+        .calendarHint: "Monospaced plain text · Copy and paste anywhere",
+        .calendarCredit: "Inspired by Namecheap's Unicode Calendar Generator",
     ]
 
     private static let chinese: [LocalizedKey: String] = [
@@ -245,6 +278,7 @@ enum L10n {
         .lifeInYears: "人生年表",
         .lifeInWeeks: "人生周表",
         .forebruary: "万年历",
+        .textCalendar: "字符日历",
 
         .today: "今天",
         .thisWeek: "本周",
@@ -312,5 +346,20 @@ enum L10n {
         .previousYear: "上一年",
         .nextYear: "下一年",
         .goToToday: "回到今天",
+
+        .textCalendarSubtitle: "可复制到任意位置的 Unicode 纯文本日历",
+        .dayLabel: "日",
+        .monthLabel: "月",
+        .yearLabel: "年",
+        .styleLabel: "样式",
+        .calendarStyleDoubleBox: "双线方框",
+        .calendarStyleSingleBox: "单线方框",
+        .calendarStyleTypewriter: "打字机",
+        .calendarStyleCircled: "带圈数字",
+        .calendarStyleSansSerif: "无衬线",
+        .calendarCopy: "复制",
+        .calendarCopied: "已复制",
+        .calendarHint: "等宽纯文本 · 复制后可粘贴到任意位置",
+        .calendarCredit: "灵感来自 Namecheap 的 Unicode Calendar Generator",
     ]
 }
