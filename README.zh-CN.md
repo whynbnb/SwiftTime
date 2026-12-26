@@ -22,12 +22,16 @@
 | 总览 | 人生年表 |
 |:---:|:---:|
 | ![总览](docs/screenshots/overview-zh.png) | ![人生年表](docs/screenshots/years-zh.png) |
-| **人生周表** | **万年历** |
-| ![人生周表](docs/screenshots/weeks-zh.png) | ![万年历](docs/screenshots/forebruary-zh.png) |
+| **人生周表** | **里程碑** |
+| ![人生周表](docs/screenshots/weeks-zh.png) | ![里程碑](docs/screenshots/milestones-zh.png) |
+| **万年历** | **字符日历** |
+| ![万年历](docs/screenshots/forebruary-zh.png) | ![字符日历](docs/screenshots/text-calendar-zh.png) |
+| **字符时钟** | **时间异闻** |
+| ![字符时钟](docs/screenshots/text-clock-zh.png) | ![时间异闻](docs/screenshots/curiosities-zh.png) |
 
-| 字符日历 |
+| 日期彩蛋 |
 |:---:|
-| ![字符日历](docs/screenshots/text-calendar-zh.png) |
+| ![日期彩蛋](docs/screenshots/date-radar-zh.png) |
 
 ## 功能
 
@@ -39,6 +43,7 @@
 - **字符日历**：九种样式的可复制纯文本日历（双线、单线、圆角、粗线、简约、ASCII、打字机、带圈数字、无衬线），支持日 / 月 / 年调整、日期信息（单行 / 多行）与 Markdown 代码块导出（灵感来自 Namecheap 的 Unicode Calendar Generator）；可切换到**字符时钟**，用同样九种样式实时跳动
 - **时间异闻**：实时显示 Unix 时间戳（十进制与十六进制）、儒略日、Swatch 互联网时间、法国十进制时间、玛雅长纪历，以及当前月相与下个满月 / 新月 —— 全部本地计算，不依赖历法数据表
 - **日期彩蛋**：倒数下一个 13 号星期五、回文日期、年月日同尾日、月日同数日、平方日与闰日，以及**Doomsday 心算台**（分步演示康威算法并列出当年各月锚点日）
+- 另类时钟、月相、稀有里程碑、规律日期与 Doomsday 推算全部在本地用闭式公式计算，不依赖网络、历法数据表或长期维护的数据
 - 语言：跟随系统 / 中文 / English；主题：跟随系统 / 浅色 / 深色；一周可从周日或周一开始
 - 记住上次所在的标签页与人生子视图、万年历的年份 / 月份 / 窗口位置，以及字符日历的模式、日期、样式与选项
 

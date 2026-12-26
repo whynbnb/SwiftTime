@@ -22,12 +22,16 @@
 | Overview | Life in Years |
 |:---:|:---:|
 | ![Overview](docs/screenshots/overview-en.png) | ![Life in Years](docs/screenshots/years-en.png) |
-| **Life in Weeks** | **Forebruary** |
-| ![Life in Weeks](docs/screenshots/weeks-en.png) | ![Forebruary](docs/screenshots/forebruary-en.png) |
+| **Life in Weeks** | **Milestones** |
+| ![Life in Weeks](docs/screenshots/weeks-en.png) | ![Milestones](docs/screenshots/milestones-en.png) |
+| **Forebruary** | **Text Calendar** |
+| ![Forebruary](docs/screenshots/forebruary-en.png) | ![Text Calendar](docs/screenshots/text-calendar-en.png) |
+| **Text Clock** | **Curiosities** |
+| ![Text Clock](docs/screenshots/text-clock-en.png) | ![Curiosities](docs/screenshots/curiosities-en.png) |
 
-| Text Calendar |
+| Date Radar |
 |:---:|
-| ![Text Calendar](docs/screenshots/text-calendar-en.png) |
+| ![Date Radar](docs/screenshots/date-radar-en.png) |
 
 ## Features
 
@@ -39,6 +43,7 @@
 - **Text Calendar**: copyable plain-text calendars in nine styles (double/single box, rounded, heavy, minimal, pure ASCII, typewriter, circled, sans-serif), with day / month / year controls, date details (single-line or multiline) and Markdown code block export (inspired by Namecheap's Unicode Calendar Generator); switch to **Text Clock** for a live ticking clock in the same nine styles
 - **Curiosities**: live Unix time (decimal and hex), Julian Day, Swatch Internet Time, French decimal time, the Mayan Long Count, and the current moon phase with the next full and new moons — all computed locally with no calendar tables
 - **Date Radar**: countdowns to the next Friday the 13th, palindromic date, same-tail date, twin month/day, square day and leap day, plus a **Doomsday Trainer** that explains Conway's weekday algorithm step by step with the year's anchor dates
+- Alternate clocks, moon phases, rare milestones, date patterns and Doomsday arithmetic are all computed locally with closed-form rules — no network, data tables or recurring updates needed
 - Language: System / 中文 / English. Theme: System / Light / Dark. Week starts on Sunday or Monday
 - Remembers the selected tab and Life sub-view, Forebruary year, month and window position, and the text calendar mode, date, style and options
 
