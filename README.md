@@ -8,7 +8,7 @@
 
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
-> Vibe Coding而成（DeepSeek V4.1 Flash 1017 / OpenCode）
+> Created with Vibe Coding (DeepSeek V4.1 Flash 1214 / OpenCode / HITL)
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/whynbnb/SwiftTime" alt="MIT License"></a>
