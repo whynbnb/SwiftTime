@@ -1,10 +1,14 @@
 import Foundation
 
-/// The five plain-text calendar styles, matching the Unicode Calendar
-/// Generator's line-art, typewriter, circled and sans-serif families.
+/// The plain-text calendar styles: the original Unicode Calendar Generator
+/// families plus extra rounded, heavy, minimal and pure-ASCII designs.
 enum CalendarTextStyle: String, CaseIterable, Identifiable, Sendable {
     case doubleBox
     case singleBox
+    case rounded
+    case heavy
+    case minimal
+    case ascii
     case typewriter
     case circled
     case sansSerif
@@ -15,6 +19,10 @@ enum CalendarTextStyle: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .doubleBox: return .calendarStyleDoubleBox
         case .singleBox: return .calendarStyleSingleBox
+        case .rounded: return .calendarStyleRounded
+        case .heavy: return .calendarStyleHeavy
+        case .minimal: return .calendarStyleMinimal
+        case .ascii: return .calendarStyleASCII
         case .typewriter: return .calendarStyleTypewriter
         case .circled: return .calendarStyleCircled
         case .sansSerif: return .calendarStyleSansSerif
@@ -50,6 +58,34 @@ enum TextCalendarGenerator {
         return range.count
     }
 
+    struct DateInfo: Sendable {
+        let isoWeek: Int
+        let dayOfYear: Int
+        let daysInYear: Int
+        let daysRemaining: Int
+    }
+
+    static func dateInfo(year: Int, month: Int, day: Int) -> DateInfo? {
+        let calendar = gregorianCalendar()
+        var components = DateComponents()
+        components.year = year
+        components.month = month
+        components.day = day
+        guard let date = calendar.date(from: components) else { return nil }
+
+        let dayOfYear = calendar.ordinality(of: .day, in: .year, for: date) ?? 1
+        let daysInYear = calendar.range(of: .day, in: .year, for: date)?.count ?? 365
+        var isoCalendar = Calendar(identifier: .iso8601)
+        isoCalendar.timeZone = calendar.timeZone
+        let isoWeek = isoCalendar.component(.weekOfYear, from: date)
+        return DateInfo(
+            isoWeek: isoWeek,
+            dayOfYear: dayOfYear,
+            daysInYear: daysInYear,
+            daysRemaining: daysInYear - dayOfYear
+        )
+    }
+
     static func text(
         year: Int,
         month: Int,
@@ -72,21 +108,28 @@ enum TextCalendarGenerator {
         )
 
         switch style {
-        case .doubleBox:
+        case .doubleBox, .singleBox, .rounded, .heavy:
+            guard let spec = boxSpec(for: style) else { return "" }
             return boxCalendar(
                 monthName: monthName,
                 yearString: yearString,
                 labels: labels,
                 weeks: weeks,
-                doubleLine: true
+                spec: spec
             )
-        case .singleBox:
-            return boxCalendar(
+        case .minimal:
+            return minimalCalendar(
                 monthName: monthName,
                 yearString: yearString,
                 labels: labels,
-                weeks: weeks,
-                doubleLine: false
+                weeks: weeks
+            )
+        case .ascii:
+            return asciiCalendar(
+                monthName: monthName,
+                yearString: yearString,
+                labels: labels,
+                weeks: weeks
             )
         case .typewriter:
             return typewriterCalendar(
@@ -177,63 +220,140 @@ enum TextCalendarGenerator {
 
     // MARK: - Box-drawing styles
 
+    private struct BoxSpec {
+        let topLeft: String
+        let topRight: String
+        let topFill: String
+        let bottomLeft: String
+        let bottomRight: String
+        let bottomHorizontal: String
+        let bottomJunction: String
+        let weekHorizontal: String
+        let outerVertical: String
+        let innerVertical: String
+        let titleFiller: String
+        let blankCell: String
+        let headerLeft: String
+        let headerJunction: String
+        let headerRight: String
+        let weekLeft: String
+        let weekJunction: String
+        let weekRight: String
+        let week0Left: String
+        let week0Junction: String
+        let week0Right: String
+        let hasWeekdayHeader: Bool
+    }
+
+    private static func boxSpec(for style: CalendarTextStyle) -> BoxSpec? {
+        switch style {
+        case .doubleBox:
+            return BoxSpec(
+                topLeft: "╔", topRight: "╗", topFill: "═",
+                bottomLeft: "╚", bottomRight: "╝",
+                bottomHorizontal: "══", bottomJunction: "╧",
+                weekHorizontal: "──", outerVertical: "║", innerVertical: "│",
+                titleFiller: "░", blankCell: "░░",
+                headerLeft: "", headerJunction: "", headerRight: "",
+                weekLeft: "╟", weekJunction: "┼", weekRight: "╢",
+                week0Left: "╟", week0Junction: "┬", week0Right: "╢",
+                hasWeekdayHeader: false
+            )
+        case .singleBox:
+            return BoxSpec(
+                topLeft: "┌", topRight: "┐", topFill: "─",
+                bottomLeft: "└", bottomRight: "┘",
+                bottomHorizontal: "──", bottomJunction: "┴",
+                weekHorizontal: "──", outerVertical: "│", innerVertical: "│",
+                titleFiller: "▒", blankCell: "▒▒",
+                headerLeft: "├", headerJunction: "┬", headerRight: "┤",
+                weekLeft: "├", weekJunction: "┼", weekRight: "┤",
+                week0Left: "├", week0Junction: "┼", week0Right: "┤",
+                hasWeekdayHeader: true
+            )
+        case .rounded:
+            return BoxSpec(
+                topLeft: "╭", topRight: "╮", topFill: "─",
+                bottomLeft: "╰", bottomRight: "╯",
+                bottomHorizontal: "──", bottomJunction: "┴",
+                weekHorizontal: "──", outerVertical: "│", innerVertical: "│",
+                titleFiller: "·", blankCell: "··",
+                headerLeft: "├", headerJunction: "┬", headerRight: "┤",
+                weekLeft: "├", weekJunction: "┼", weekRight: "┤",
+                week0Left: "├", week0Junction: "┼", week0Right: "┤",
+                hasWeekdayHeader: true
+            )
+        case .heavy:
+            return BoxSpec(
+                topLeft: "┏", topRight: "┓", topFill: "━",
+                bottomLeft: "┗", bottomRight: "┛",
+                bottomHorizontal: "━━", bottomJunction: "┻",
+                weekHorizontal: "━━", outerVertical: "┃", innerVertical: "┃",
+                titleFiller: "▓", blankCell: "▓▓",
+                headerLeft: "┣", headerJunction: "┳", headerRight: "┫",
+                weekLeft: "┣", weekJunction: "╋", weekRight: "┫",
+                week0Left: "┣", week0Junction: "╋", week0Right: "┫",
+                hasWeekdayHeader: true
+            )
+        default:
+            return nil
+        }
+    }
+
     private static func boxCalendar(
         monthName: String,
         yearString: String,
         labels: [String],
         weeks: [[DayCell]],
-        doubleLine: Bool
+        spec: BoxSpec
     ) -> String {
         let paddingCount = max(0, 16 - monthName.count - yearString.count)
-        let filler = doubleLine ? "░" : "▒"
-        let vertical = doubleLine ? "║" : "│"
-        let horizontal = "──"
 
-        let topBorder = doubleLine
-            ? "╔" + String(repeating: "═", count: 20) + "╗"
-            : "┌" + String(repeating: "─", count: 20) + "┐"
-        let titleLine = vertical + " " + monthName + " "
-            + String(repeating: filler, count: paddingCount) + " "
-            + yearString + " " + vertical
+        let topBorder = spec.topLeft
+            + String(repeating: spec.topFill, count: 20)
+            + spec.topRight
+        let titleLine = spec.outerVertical + " " + monthName + " "
+            + String(repeating: spec.titleFiller, count: paddingCount) + " "
+            + yearString + " " + spec.outerVertical
 
-        func borderLine(left: String, junction: String, right: String) -> [Character] {
+        func borderLine(left: String, horizontal: String, junction: String, right: String) -> [Character] {
             Array(left + horizontal + String(repeating: junction + horizontal, count: 6) + right)
         }
 
-        // Borders above/below each week, plus the closing bottom border.
-        var borders: [[Character]]
-        var dayLines: [[Character]]
-
-        if doubleLine {
-            borders = []
-            for weekIndex in 0...weeks.count {
-                if weekIndex == weeks.count {
-                    borders.append(Array("╚══" + String(repeating: "╧══", count: 6) + "╝"))
-                } else if weekIndex == 0 {
-                    borders.append(borderLine(left: "╟", junction: "┬", right: "╢"))
-                } else {
-                    borders.append(borderLine(left: "╟", junction: "┼", right: "╢"))
-                }
-            }
-        } else {
-            borders = []
-            for weekIndex in 0...weeks.count {
-                if weekIndex == weeks.count {
-                    borders.append(Array("└──" + String(repeating: "┴──", count: 6) + "┘"))
-                } else {
-                    borders.append(borderLine(left: "├", junction: "┼", right: "┤"))
-                }
+        var borders: [[Character]] = []
+        for weekIndex in 0...weeks.count {
+            if weekIndex == weeks.count {
+                borders.append(borderLine(
+                    left: spec.bottomLeft,
+                    horizontal: spec.bottomHorizontal,
+                    junction: spec.bottomJunction,
+                    right: spec.bottomRight
+                ))
+            } else if weekIndex == 0 {
+                borders.append(borderLine(
+                    left: spec.week0Left,
+                    horizontal: spec.weekHorizontal,
+                    junction: spec.week0Junction,
+                    right: spec.week0Right
+                ))
+            } else {
+                borders.append(borderLine(
+                    left: spec.weekLeft,
+                    horizontal: spec.weekHorizontal,
+                    junction: spec.weekJunction,
+                    right: spec.weekRight
+                ))
             }
         }
 
-        dayLines = weeks.map { week in
+        var dayLines: [[Character]] = weeks.map { week in
             let cells = week.map { cell -> String in
                 if let value = cell.day {
                     return String(format: "%02d", value)
                 }
-                return doubleLine ? "░░" : "▒▒"
+                return spec.blankCell
             }
-            return Array(vertical + cells.joined(separator: "│") + vertical)
+            return Array(spec.outerVertical + cells.joined(separator: spec.innerVertical) + spec.outerVertical)
         }
 
         // Draw the double-line box around the selected day. All characters
@@ -258,15 +378,91 @@ enum TextCalendarGenerator {
         }
 
         var lines: [String] = [topBorder, titleLine]
-        if !doubleLine {
-            lines.append("├──" + String(repeating: "┬──", count: 6) + "┤")
-            lines.append("│" + labels.joined(separator: "│") + "│")
+        if spec.hasWeekdayHeader {
+            lines.append(String(borderLine(
+                left: spec.headerLeft,
+                horizontal: spec.weekHorizontal,
+                junction: spec.headerJunction,
+                right: spec.headerRight
+            )))
+            lines.append(spec.outerVertical + labels.joined(separator: spec.innerVertical) + spec.outerVertical)
         }
         for weekIndex in weeks.indices {
             lines.append(String(borders[weekIndex]))
             lines.append(String(dayLines[weekIndex]))
         }
         lines.append(String(borders[weeks.count]))
+        return lines.joined(separator: "\n")
+    }
+
+    // MARK: - Minimal style
+
+    private static func minimalCalendar(
+        monthName: String,
+        yearString: String,
+        labels: [String],
+        weeks: [[DayCell]]
+    ) -> String {
+        let width = 22
+        let title = "\(monthName) \(yearString)"
+        let leading = max(0, (width - title.count) / 2)
+        var lines = [String(repeating: " ", count: leading) + title]
+        lines.append(" " + labels.joined(separator: " ") + " ")
+
+        for week in weeks {
+            var cells: [String] = []
+            var selectedColumn: Int?
+            for (column, cell) in week.enumerated() {
+                cells.append(cell.day.map { String(format: "%02d", $0) } ?? "  ")
+                if cell.isSelected {
+                    selectedColumn = column
+                }
+            }
+            // Alternating gaps and cells: gap j is at 2*j, cell i at 2*i + 1.
+            var tokens: [String] = [" "]
+            tokens.reserveCapacity(15)
+            for cell in cells {
+                tokens.append(cell)
+                tokens.append(" ")
+            }
+            if let column = selectedColumn {
+                tokens[column * 2] = "["
+                tokens[column * 2 + 2] = "]"
+            }
+            lines.append(tokens.joined())
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    // MARK: - Pure ASCII style
+
+    private static func asciiCalendar(
+        monthName: String,
+        yearString: String,
+        labels: [String],
+        weeks: [[DayCell]]
+    ) -> String {
+        let innerWidth = 34
+        let topBorder = "+" + String(repeating: "-", count: innerWidth) + "+"
+        let padding = max(0, innerWidth - 2 - monthName.count - yearString.count)
+        let titleLine = "| " + monthName + String(repeating: " ", count: padding) + yearString + " |"
+        let cellBorder = "+" + Array(repeating: "----", count: 7).joined(separator: "+") + "+"
+        let headerLine = "|"
+            + labels.map { " \($0) " }.joined(separator: "|")
+            + "|"
+
+        var lines = [topBorder, titleLine, cellBorder, headerLine, cellBorder]
+        for week in weeks {
+            let cells = week.map { cell -> String in
+                guard let value = cell.day else { return "    " }
+                if cell.isSelected {
+                    return String(format: "[%02d]", value)
+                }
+                return String(format: " %02d ", value)
+            }
+            lines.append("|" + cells.joined(separator: "|") + "|")
+            lines.append(cellBorder)
+        }
         return lines.joined(separator: "\n")
     }
 

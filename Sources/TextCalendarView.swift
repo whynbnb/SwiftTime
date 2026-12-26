@@ -2,19 +2,29 @@ import SwiftUI
 import AppKit
 
 /// A copyable plain-text / Unicode calendar inspired by the Unicode Calendar
-/// Generator. Dates can be adjusted with the day, month and year pickers and
-/// the text can be shown in five different Unicode styles.
+/// Generator, extended with extra styles, date details and Markdown export.
 struct TextCalendarView: View {
     @EnvironmentObject private var settings: AppSettings
 
     @State private var year: Int = TextCalendarView.today.year
     @State private var month: Int = TextCalendarView.today.month
     @State private var day: Int = TextCalendarView.today.day
-    @State private var didCopy = false
+    @State private var copiedKind: CopyKind?
     @State private var copyResetTask: Task<Void, Never>?
 
     @AppStorage("swifttime.textCalendar.style")
     private var styleRaw = CalendarTextStyle.doubleBox.rawValue
+
+    @AppStorage("swifttime.textCalendar.showDateInfo")
+    private var showDateInfo = false
+
+    @AppStorage("swifttime.textCalendar.multilineDateInfo")
+    private var multilineDateInfo = false
+
+    private enum CopyKind {
+        case text
+        case markdown
+    }
 
     private var style: CalendarTextStyle {
         CalendarTextStyle(rawValue: styleRaw) ?? .doubleBox
@@ -36,25 +46,37 @@ struct TextCalendarView: View {
     }
 
     private var generatedText: String {
-        TextCalendarGenerator.text(
+        let calendarText = TextCalendarGenerator.text(
             year: year,
             month: month,
             day: day,
             style: style,
             weekStart: settings.weekStart
         )
+        guard showDateInfo,
+              let info = TextCalendarGenerator.dateInfo(year: year, month: month, day: day)
+        else { return calendarText }
+
+        let weekText = settings.t(.calendarInfoWeek, info.isoWeek)
+        let dayText = settings.t(.calendarInfoDay, info.dayOfYear, info.daysInYear)
+        let remainingText = info.daysRemaining == 1
+            ? settings.t(.calendarInfoRemainingOne)
+            : settings.t(.calendarInfoRemaining, info.daysRemaining)
+        let separator = multilineDateInfo ? "\n" : " · "
+        let summary = [weekText, dayText, remainingText].joined(separator: separator)
+        return calendarText + "\n\n" + summary
     }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 20) {
                 header
                 controls
-                stylePicker
+                styleSection
                 previewCard
                 footer
             }
-            .padding(40)
+            .padding(36)
             .frame(maxWidth: 760)
             .frame(maxWidth: .infinity)
         }
@@ -80,8 +102,8 @@ struct TextCalendarView: View {
     // MARK: - Controls
 
     private var controls: some View {
-        HStack(spacing: 14) {
-            datePicker(label: settings.t(.dayLabel), width: 76) {
+        HStack(spacing: 10) {
+            datePicker(label: settings.t(.dayLabel), width: 70) {
                 Picker("", selection: $day) {
                     ForEach(1...daysInMonth, id: \.self) { value in
                         Text(verbatim: String(value)).tag(value)
@@ -89,7 +111,7 @@ struct TextCalendarView: View {
                 }
             }
 
-            datePicker(label: settings.t(.monthLabel), width: 138) {
+            datePicker(label: settings.t(.monthLabel), width: 130) {
                 Picker("", selection: $month) {
                     ForEach(1...12, id: \.self) { value in
                         Text(localizedMonthName(value)).tag(value)
@@ -97,7 +119,7 @@ struct TextCalendarView: View {
                 }
             }
 
-            datePicker(label: settings.t(.yearLabel), width: 96) {
+            datePicker(label: settings.t(.yearLabel), width: 90) {
                 Picker("", selection: $year) {
                     ForEach(1900...2100, id: \.self) { value in
                         Text(verbatim: String(value)).tag(value)
@@ -109,14 +131,72 @@ struct TextCalendarView: View {
                 Text(settings.t(.today))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.primary.opacity(0.9))
+                    .lineLimit(1)
                     .padding(.horizontal, 12)
                     .frame(height: 30)
                     .background(Color.primary.opacity(0.08), in: Capsule())
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
+            .fixedSize()
             .help(settings.t(.goToToday))
             .accessibilityLabel(settings.t(.goToToday))
+
+            Button {
+                showDateInfo.toggle()
+            } label: {
+                Text(settings.t(.dateInfoToggle))
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(showDateInfo ? .primary : .primary.opacity(0.65))
+                    .lineLimit(1)
+                    .padding(.horizontal, 12)
+                    .frame(height: 30)
+                    .background(
+                        Capsule().fill(Color.primary.opacity(showDateInfo ? 0.14 : 0.06))
+                    )
+                    .overlay(
+                        Capsule().strokeBorder(
+                            Color.primary.opacity(showDateInfo ? 0.18 : 0),
+                            lineWidth: 1
+                        )
+                    )
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .fixedSize()
+            .help(settings.t(.dateInfoToggle))
+            .accessibilityLabel(settings.t(.dateInfoToggle))
+
+            Button {
+                multilineDateInfo.toggle()
+            } label: {
+                Text(settings.t(.dateInfoMultiline))
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(
+                        multilineDateInfo ? .primary : .primary.opacity(0.65)
+                    )
+                    .lineLimit(1)
+                    .padding(.horizontal, 12)
+                    .frame(height: 30)
+                    .background(
+                        Capsule().fill(
+                            Color.primary.opacity(multilineDateInfo ? 0.14 : 0.06)
+                        )
+                    )
+                    .overlay(
+                        Capsule().strokeBorder(
+                            Color.primary.opacity(multilineDateInfo ? 0.18 : 0),
+                            lineWidth: 1
+                        )
+                    )
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .fixedSize()
+            .disabled(!showDateInfo)
+            .opacity(showDateInfo ? 1 : 0.4)
+            .help(settings.t(.dateInfoMultiline))
+            .accessibilityLabel(settings.t(.dateInfoMultiline))
 
             Spacer(minLength: 0)
         }
@@ -131,6 +211,8 @@ struct TextCalendarView: View {
             Text(label)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(.primary.opacity(0.55))
+                .lineLimit(1)
+                .fixedSize()
 
             content()
                 .labelsHidden()
@@ -139,40 +221,46 @@ struct TextCalendarView: View {
         }
     }
 
-    private var stylePicker: some View {
-        HStack(spacing: 8) {
+    private var styleSection: some View {
+        HStack(alignment: .top, spacing: 10) {
             Text(settings.t(.styleLabel))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(.primary.opacity(0.55))
                 .padding(.trailing, 2)
+                .frame(height: 30, alignment: .center)
 
-            ForEach(CalendarTextStyle.allCases) { item in
-                let isActive = style == item
-                Button {
-                    styleRaw = item.rawValue
-                } label: {
-                    Text(settings.t(item.titleKey))
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(isActive ? .primary : .primary.opacity(0.55))
-                        .padding(.horizontal, 12)
-                        .frame(height: 30)
-                        .background(
-                            Capsule().fill(Color.primary.opacity(isActive ? 0.12 : 0.05))
-                        )
-                        .overlay(
-                            Capsule().strokeBorder(
-                                Color.primary.opacity(isActive ? 0.18 : 0),
-                                lineWidth: 1
-                            )
-                        )
-                        .contentShape(Capsule())
+            ChipFlowLayout(spacing: 8) {
+                ForEach(CalendarTextStyle.allCases) { item in
+                    styleChip(item)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(settings.t(item.titleKey))
             }
-
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+
+    private func styleChip(_ item: CalendarTextStyle) -> some View {
+        let isActive = style == item
+        return Button {
+            styleRaw = item.rawValue
+        } label: {
+            Text(settings.t(item.titleKey))
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(isActive ? .primary : .primary.opacity(0.55))
+                .padding(.horizontal, 11)
+                .frame(height: 30)
+                .background(
+                    Capsule().fill(Color.primary.opacity(isActive ? 0.12 : 0.05))
+                )
+                .overlay(
+                    Capsule().strokeBorder(
+                        Color.primary.opacity(isActive ? 0.18 : 0),
+                        lineWidth: 1
+                    )
+                )
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(settings.t(item.titleKey))
     }
 
     // MARK: - Preview
@@ -211,32 +299,48 @@ struct TextCalendarView: View {
                 .foregroundStyle(.primary)
                 .textSelection(.enabled)
                 .padding(.horizontal, 36)
-                .padding(.vertical, 56)
-                .frame(maxWidth: .infinity, minHeight: 430, alignment: .center)
+                .padding(.vertical, 44)
+                .frame(maxWidth: .infinity, minHeight: 410, alignment: .center)
 
-            copyButton
+            copyActions
                 .padding(18)
         }
-        .frame(maxWidth: .infinity, minHeight: 430)
+        .frame(maxWidth: .infinity, minHeight: 410)
     }
 
-    private var copyButton: some View {
-        Button(action: copyText) {
-            HStack(spacing: 6) {
-                Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
-                Text(settings.t(didCopy ? .calendarCopied : .calendarCopy))
+    private var copyActions: some View {
+        HStack(spacing: 8) {
+            Button(action: copyText) {
+                HStack(spacing: 6) {
+                    Image(systemName: copiedKind == .text ? "checkmark" : "doc.on.doc")
+                    Text(settings.t(copiedKind == .text ? .calendarCopied : .calendarCopy))
+                }
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(copiedKind == .text ? .green : .primary.opacity(0.85))
+                .padding(.horizontal, 12)
+                .frame(height: 30)
+                .background(Color.primary.opacity(0.08), in: Capsule())
+                .contentShape(Capsule())
             }
-            .font(.system(size: 12, weight: .medium))
-            .foregroundColor(didCopy ? .green : .primary.opacity(0.85))
-            .padding(.horizontal, 12)
-            .frame(height: 30)
-            .background(Color.primary.opacity(0.08), in: Capsule())
-            .contentShape(Capsule())
+            .buttonStyle(.plain)
+            .help(settings.t(.calendarCopy))
+            .accessibilityLabel(settings.t(.calendarCopy))
+
+            Button(action: copyMarkdown) {
+                Image(systemName: copiedKind == .markdown
+                    ? "checkmark"
+                    : "chevron.left.forwardslash.chevron.right")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(copiedKind == .markdown ? .green : .primary.opacity(0.85))
+                    .frame(width: 32, height: 30)
+                    .background(Color.primary.opacity(0.08), in: Capsule())
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .help(settings.t(.copyMarkdown))
+            .accessibilityLabel(settings.t(.copyMarkdown))
         }
-        .buttonStyle(.plain)
-        .help(settings.t(.calendarCopy))
-        .accessibilityLabel(settings.t(.calendarCopy))
-        .animation(.easeInOut(duration: 0.15), value: didCopy)
+        .animation(.easeInOut(duration: 0.15), value: copiedKind)
     }
 
     private var footer: some View {
@@ -280,13 +384,20 @@ struct TextCalendarView: View {
     }
 
     private func copyText() {
-        let text = generatedText
+        copyToPasteboard(generatedText, kind: .text)
+    }
+
+    private func copyMarkdown() {
+        copyToPasteboard("```\n\(generatedText)\n```", kind: .markdown)
+    }
+
+    private func copyToPasteboard(_ string: String, kind: CopyKind) {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
-        pasteboard.setString(text, forType: .string)
+        pasteboard.setString(string, forType: .string)
 
         withAnimation(.easeInOut(duration: 0.15)) {
-            didCopy = true
+            copiedKind = kind
         }
 
         copyResetTask?.cancel()
@@ -294,8 +405,69 @@ struct TextCalendarView: View {
             try? await Task.sleep(for: .seconds(1.5))
             guard !Task.isCancelled else { return }
             withAnimation(.easeInOut(duration: 0.15)) {
-                didCopy = false
+                copiedKind = nil
             }
         }
+    }
+}
+
+/// Wraps style chips onto multiple rows while preserving their intrinsic
+/// widths, so a growing list of styles still fits the window.
+private struct ChipFlowLayout: Layout {
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout ()
+    ) -> CGSize {
+        let maxWidth = proposal.width ?? .infinity
+        let arrangement = arrange(subviews: subviews, maxWidth: maxWidth)
+        return CGSize(
+            width: maxWidth.isFinite ? maxWidth : arrangement.width,
+            height: arrangement.height
+        )
+    }
+
+    func placeSubviews(
+        in bounds: CGRect,
+        proposal: ProposedViewSize,
+        subviews: Subviews,
+        cache: inout ()
+    ) {
+        let arrangement = arrange(subviews: subviews, maxWidth: bounds.width)
+        for (index, subview) in subviews.enumerated() {
+            let origin = arrangement.origins[index]
+            subview.place(
+                at: CGPoint(x: bounds.minX + origin.x, y: bounds.minY + origin.y),
+                anchor: .topLeading,
+                proposal: .unspecified
+            )
+        }
+    }
+
+    private func arrange(
+        subviews: Subviews,
+        maxWidth: CGFloat
+    ) -> (origins: [CGPoint], height: CGFloat, width: CGFloat) {
+        var origins = [CGPoint](repeating: .zero, count: subviews.count)
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var maxRowWidth: CGFloat = 0
+
+        for (index, subview) in subviews.enumerated() {
+            let size = subview.sizeThatFits(.unspecified)
+            if x > 0, x + size.width > maxWidth {
+                x = 0
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            origins[index] = CGPoint(x: x, y: y)
+            x += size.width + spacing
+            maxRowWidth = max(maxRowWidth, x - spacing)
+            rowHeight = max(rowHeight, size.height)
+        }
+        return (origins, y + rowHeight, maxRowWidth)
     }
 }

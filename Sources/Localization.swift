@@ -137,11 +137,22 @@ enum LocalizedKey: String {
     case styleLabel
     case calendarStyleDoubleBox
     case calendarStyleSingleBox
+    case calendarStyleRounded
+    case calendarStyleHeavy
+    case calendarStyleMinimal
+    case calendarStyleASCII
     case calendarStyleTypewriter
     case calendarStyleCircled
     case calendarStyleSansSerif
+    case dateInfoToggle
+    case dateInfoMultiline
+    case calendarInfoWeek
+    case calendarInfoDay
+    case calendarInfoRemaining
+    case calendarInfoRemainingOne
     case calendarCopy
     case calendarCopied
+    case copyMarkdown
     case calendarHint
     case calendarCredit
 
@@ -264,12 +275,23 @@ enum L10n {
         .styleLabel: "Style",
         .calendarStyleDoubleBox: "Double Box",
         .calendarStyleSingleBox: "Single Box",
+        .calendarStyleRounded: "Rounded",
+        .calendarStyleHeavy: "Heavy",
+        .calendarStyleMinimal: "Minimal",
+        .calendarStyleASCII: "ASCII",
         .calendarStyleTypewriter: "Typewriter",
         .calendarStyleCircled: "Circled",
         .calendarStyleSansSerif: "Sans-serif",
+        .dateInfoToggle: "Date info",
+        .dateInfoMultiline: "Multiline",
+        .calendarInfoWeek: "Week %d",
+        .calendarInfoDay: "Day %d of %d",
+        .calendarInfoRemaining: "%d days to year end",
+        .calendarInfoRemainingOne: "1 day to year end",
         .calendarCopy: "Copy",
         .calendarCopied: "Copied",
-        .calendarHint: "Monospaced plain text · Copy and paste anywhere",
+        .copyMarkdown: "Copy as Markdown code block",
+        .calendarHint: "Monospaced plain text · Copy or export as Markdown",
         .calendarCredit: "Inspired by Namecheap's Unicode Calendar Generator",
     ]
 
@@ -354,12 +376,23 @@ enum L10n {
         .styleLabel: "样式",
         .calendarStyleDoubleBox: "双线方框",
         .calendarStyleSingleBox: "单线方框",
+        .calendarStyleRounded: "圆角",
+        .calendarStyleHeavy: "粗线",
+        .calendarStyleMinimal: "简约",
+        .calendarStyleASCII: "ASCII 字符",
         .calendarStyleTypewriter: "打字机",
         .calendarStyleCircled: "带圈数字",
         .calendarStyleSansSerif: "无衬线",
+        .dateInfoToggle: "日期信息",
+        .dateInfoMultiline: "多行",
+        .calendarInfoWeek: "第 %d 周",
+        .calendarInfoDay: "全年第 %d / %d 天",
+        .calendarInfoRemaining: "距年末 %d 天",
+        .calendarInfoRemainingOne: "距年末 1 天",
         .calendarCopy: "复制",
         .calendarCopied: "已复制",
-        .calendarHint: "等宽纯文本 · 复制后可粘贴到任意位置",
+        .copyMarkdown: "复制为 Markdown 代码块",
+        .calendarHint: "等宽纯文本 · 可复制或导出 Markdown 代码块",
         .calendarCredit: "灵感来自 Namecheap 的 Unicode Calendar Generator",
     ]
 }
