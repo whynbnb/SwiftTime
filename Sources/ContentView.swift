@@ -53,6 +53,12 @@ struct ContentView: View {
                         Label(settings.t(.curiositiesTab), systemImage: "clock.arrow.circlepath")
                     }
                     .tag(6)
+
+                DateRadarView()
+                    .tabItem {
+                        Label(settings.t(.dateRadarTab), systemImage: "sparkles")
+                    }
+                    .tag(7)
             }
             .id(settings.language)
         }

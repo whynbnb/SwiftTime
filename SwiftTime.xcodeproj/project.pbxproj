@@ -12,6 +12,7 @@
 		363B4D9639CE23094E8BB3CB /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CECAB495465D2A4B8417BD4 /* Localization.swift */; };
 		390D2FE63DDED0E9C1E01631 /* MilestonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB514E79D02489C4375FBC52 /* MilestonesView.swift */; };
 		435AAFFDEEC3740C8D860007 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83EE3AE822E6BE1DFBD239A /* ProgressBarView.swift */; };
+		4A912E650E42E5FE3CB0F466 /* DatePatterns.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5F0AB948A6A5323801310EC /* DatePatterns.swift */; };
 		4D25CE6FB6B80E63A2D49F9E /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F28D391F812919F934F38FC /* AboutView.swift */; };
 		58807834891CB9B73BC0FEEA /* CuriositiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5480A3D9C7E8C8872FD1C5D7 /* CuriositiesView.swift */; };
 		5F35FBFA1A719DB6A3597653 /* MoonPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D8AE7863B51F56409864430 /* MoonPhase.swift */; };
@@ -24,7 +25,9 @@
 		912D8F79068BBDD2134D3EF2 /* TextCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC0BC524206654F6502DCEC /* TextCalendar.swift */; };
 		A7EA134914F2BE87A53EB6D9 /* TextCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7044A9E4B5DA5A13AB2D3809 /* TextCalendarView.swift */; };
 		A87B3B20441CF97CFE98F540 /* TimeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039DFC75BEA71A9FF8246D8A /* TimeData.swift */; };
+		AF490E936053D7B73436A847 /* DateRadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC11C3A213E3B45E6522AC0 /* DateRadarView.swift */; };
 		B09CBEF455941ABCAF8BD18D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77C6E968C8A22D16A6FE03EC /* ContentView.swift */; };
+		B1DF9750DAC9812D0820C6C7 /* TextClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0108B35E20D6DC67D4A2514 /* TextClock.swift */; };
 		C7AB556D34BA099B09909777 /* ForebruaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6842C53AE7FF1CEFAA6A884D /* ForebruaryView.swift */; };
 		F298DCB0B87C5FDBBF24BC58 /* LifeYearsGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56A5C7B73D1103091824326 /* LifeYearsGridView.swift */; };
 		F555D293401025AD80C385F3 /* SwiftTimeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178D1B613453A3839BEFE12E /* SwiftTimeApp.swift */; };
@@ -33,6 +36,7 @@
 
 /* Begin PBXFileReference section */
 		039DFC75BEA71A9FF8246D8A /* TimeData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeData.swift; sourceTree = "<group>"; };
+		0AC11C3A213E3B45E6522AC0 /* DateRadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateRadarView.swift; sourceTree = "<group>"; };
 		178D1B613453A3839BEFE12E /* SwiftTimeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftTimeApp.swift; sourceTree = "<group>"; };
 		180BF35E0F4C5255634E7C0F /* LifeMilestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeMilestones.swift; sourceTree = "<group>"; };
 		256297B9F6FC054DC238B225 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -51,8 +55,10 @@
 		77C6E968C8A22D16A6FE03EC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		97C1BC19A3B107BC329B17A6 /* LifeWeeksGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeWeeksGridView.swift; sourceTree = "<group>"; };
 		9BC0BC524206654F6502DCEC /* TextCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextCalendar.swift; sourceTree = "<group>"; };
+		A0108B35E20D6DC67D4A2514 /* TextClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextClock.swift; sourceTree = "<group>"; };
 		A56A5C7B73D1103091824326 /* LifeYearsGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeYearsGridView.swift; sourceTree = "<group>"; };
 		AB514E79D02489C4375FBC52 /* MilestonesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestonesView.swift; sourceTree = "<group>"; };
+		B5F0AB948A6A5323801310EC /* DatePatterns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatePatterns.swift; sourceTree = "<group>"; };
 		B83EE3AE822E6BE1DFBD239A /* ProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBarView.swift; sourceTree = "<group>"; };
 		CC2AAE9EEED42E096A369244 /* RareMilestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RareMilestones.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -83,6 +89,8 @@
 				77C6E968C8A22D16A6FE03EC /* ContentView.swift */,
 				5480A3D9C7E8C8872FD1C5D7 /* CuriositiesView.swift */,
 				39DE336713ED2DBACBC6D264 /* CuriousClocks.swift */,
+				B5F0AB948A6A5323801310EC /* DatePatterns.swift */,
+				0AC11C3A213E3B45E6522AC0 /* DateRadarView.swift */,
 				6842C53AE7FF1CEFAA6A884D /* ForebruaryView.swift */,
 				180BF35E0F4C5255634E7C0F /* LifeMilestones.swift */,
 				5E2DF6B752337704CC4F7B9A /* LifeTabView.swift */,
@@ -98,6 +106,7 @@
 				178D1B613453A3839BEFE12E /* SwiftTimeApp.swift */,
 				9BC0BC524206654F6502DCEC /* TextCalendar.swift */,
 				7044A9E4B5DA5A13AB2D3809 /* TextCalendarView.swift */,
+				A0108B35E20D6DC67D4A2514 /* TextClock.swift */,
 				039DFC75BEA71A9FF8246D8A /* TimeData.swift */,
 			);
 			path = Sources;
@@ -187,6 +196,8 @@
 				B09CBEF455941ABCAF8BD18D /* ContentView.swift in Sources */,
 				58807834891CB9B73BC0FEEA /* CuriositiesView.swift in Sources */,
 				7C074B2D2288C973EFACBB58 /* CuriousClocks.swift in Sources */,
+				4A912E650E42E5FE3CB0F466 /* DatePatterns.swift in Sources */,
+				AF490E936053D7B73436A847 /* DateRadarView.swift in Sources */,
 				C7AB556D34BA099B09909777 /* ForebruaryView.swift in Sources */,
 				1FE9DA258D3280D6B0ADC64F /* LifeMilestones.swift in Sources */,
 				7F388C6A507722DBE3EE1FA2 /* LifeTabView.swift in Sources */,
@@ -202,6 +213,7 @@
 				F555D293401025AD80C385F3 /* SwiftTimeApp.swift in Sources */,
 				912D8F79068BBDD2134D3EF2 /* TextCalendar.swift in Sources */,
 				A7EA134914F2BE87A53EB6D9 /* TextCalendarView.swift in Sources */,
+				B1DF9750DAC9812D0820C6C7 /* TextClock.swift in Sources */,
 				A87B3B20441CF97CFE98F540 /* TimeData.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

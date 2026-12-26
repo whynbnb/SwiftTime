@@ -1,10 +1,25 @@
 import SwiftUI
 import AppKit
+import Combine
+
+private enum TextCalendarMode: String, CaseIterable, Identifiable {
+    case calendar
+    case clock
+
+    var id: String { rawValue }
+}
 
 /// A copyable plain-text / Unicode calendar inspired by the Unicode Calendar
-/// Generator, extended with extra styles, date details and Markdown export.
+/// Generator, extended with extra styles, date details, Markdown export and a
+/// live text clock in the same nine styles.
 struct TextCalendarView: View {
     @EnvironmentObject private var settings: AppSettings
+
+    @AppStorage("swifttime.textCalendar.mode")
+    private var modeRaw = TextCalendarMode.calendar.rawValue
+
+    @State private var now = Date()
+    private let clockTimer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     @AppStorage("swifttime.textCalendar.year")
     private var year = TextCalendarView.today.year
@@ -36,6 +51,17 @@ struct TextCalendarView: View {
         CalendarTextStyle(rawValue: styleRaw) ?? .doubleBox
     }
 
+    private var mode: TextCalendarMode {
+        TextCalendarMode(rawValue: modeRaw) ?? .calendar
+    }
+
+    private var modeBinding: Binding<TextCalendarMode> {
+        Binding(
+            get: { mode },
+            set: { modeRaw = $0.rawValue }
+        )
+    }
+
     private static var today: (year: Int, month: Int, day: Int) {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .current
@@ -52,6 +78,15 @@ struct TextCalendarView: View {
     }
 
     private var generatedText: String {
+        switch mode {
+        case .clock:
+            return TextClockGenerator.text(date: now, style: style, timeZone: .current)
+        case .calendar:
+            return generatedCalendarText
+        }
+    }
+
+    private var generatedCalendarText: String {
         let calendarText = TextCalendarGenerator.text(
             year: year,
             month: month,
@@ -86,9 +121,18 @@ struct TextCalendarView: View {
             .frame(maxWidth: 760)
             .frame(maxWidth: .infinity)
         }
-        .onAppear { clampDate() }
+        .onAppear {
+            clampDate()
+            if mode == .clock { now = Date() }
+        }
         .onChange(of: month) { _, _ in clampDay() }
         .onChange(of: year) { _, _ in clampDay() }
+        .onChange(of: modeRaw) { _, _ in
+            if mode == .clock { now = Date() }
+        }
+        .onReceive(clockTimer) { date in
+            if mode == .clock { now = date }
+        }
         .onDisappear {
             copyResetTask?.cancel()
             copiedKind = nil
@@ -98,20 +142,42 @@ struct TextCalendarView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(settings.t(.textCalendar))
-                .font(.system(size: 22, weight: .semibold))
-                .foregroundColor(.primary)
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(settings.t(mode == .clock ? .textClock : .textCalendar))
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundColor(.primary)
 
-            Text(settings.t(.textCalendarSubtitle))
-                .font(.system(size: 13))
-                .foregroundColor(.primary.opacity(0.55))
+                Text(settings.t(mode == .clock ? .textClockSubtitle : .textCalendarSubtitle))
+                    .font(.system(size: 13))
+                    .foregroundColor(.primary.opacity(0.55))
+            }
+
+            Spacer(minLength: 12)
+
+            Picker("", selection: modeBinding) {
+                Text(settings.t(.calendarModeCalendar))
+                    .tag(TextCalendarMode.calendar)
+                Text(settings.t(.calendarModeClock))
+                    .tag(TextCalendarMode.clock)
+            }
+            .labelsHidden()
+            .pickerStyle(.segmented)
+            .frame(width: 190)
+            .accessibilityLabel(settings.t(.textCalendar))
         }
     }
 
     // MARK: - Controls
 
+    @ViewBuilder
     private var controls: some View {
+        if mode == .calendar {
+            dateControls
+        }
+    }
+
+    private var dateControls: some View {
         HStack(spacing: 10) {
             datePicker(label: settings.t(.dayLabel), width: 70) {
                 Picker("", selection: $day) {
@@ -304,7 +370,7 @@ struct TextCalendarView: View {
                 )
 
             Text(verbatim: generatedText)
-                .font(.custom("Menlo", fixedSize: 18))
+                .font(.custom("Menlo", fixedSize: mode == .clock ? 13 : 18))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.primary)
                 .textSelection(.enabled)
@@ -356,10 +422,12 @@ struct TextCalendarView: View {
     private var footer: some View {
         VStack(spacing: 5) {
             HStack(spacing: 8) {
-                Image(systemName: "textformat")
-                Text(settings.t(.calendarHint))
+                Image(systemName: mode == .clock ? "clock" : "textformat")
+                Text(settings.t(mode == .clock ? .textClockHint : .calendarHint))
             }
-            Text(settings.t(.calendarCredit))
+            if mode == .calendar {
+                Text(settings.t(.calendarCredit))
+            }
         }
         .font(.system(size: 11))
         .foregroundColor(.primary.opacity(0.35))

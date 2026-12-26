@@ -94,6 +94,7 @@ enum LocalizedKey: String {
     case forebruary
     case textCalendar
     case curiositiesTab
+    case dateRadarTab
 
     // Overview
     case today
@@ -143,6 +144,11 @@ enum LocalizedKey: String {
 
     // Text calendar
     case textCalendarSubtitle
+    case textClock
+    case textClockSubtitle
+    case calendarModeCalendar
+    case calendarModeClock
+    case textClockHint
     case dayLabel
     case monthLabel
     case yearLabel
@@ -230,6 +236,23 @@ enum LocalizedKey: String {
     case moonPhaseWaningCrescent
     case curiositiesBasis
 
+    // Date radar
+    case dateRadarSubtitle
+    case patternFriday13
+    case patternFriday13Note
+    case patternPalindrome
+    case patternPalindromeNote
+    case patternSameTail
+    case patternSameTailNote
+    case patternTwin
+    case patternTwinNote
+    case patternSquareDay
+    case patternSquareDayNote
+    case patternSquareDayDetail
+    case patternLeapDay
+    case patternLeapDayNote
+    case dateRadarBasis
+
     // Grid tooltips
     case ageTooltip
     case weekTooltip
@@ -260,6 +283,7 @@ enum L10n {
         .forebruary: "Forebruary",
         .textCalendar: "Text Calendar",
         .curiositiesTab: "Curiosities",
+        .dateRadarTab: "Date Radar",
 
         .today: "Today",
         .thisWeek: "This Week",
@@ -351,6 +375,22 @@ enum L10n {
         .moonPhaseWaningCrescent: "Waning Crescent",
         .curiositiesBasis: "Computed locally from your system clock in your local time zone; no network or calendar tables are needed.",
 
+        .dateRadarSubtitle: "Upcoming calendar curiosities and pattern dates",
+        .patternFriday13: "Friday the 13th",
+        .patternFriday13Note: "The 13th of a month falls on a Friday",
+        .patternPalindrome: "Palindromic date",
+        .patternPalindromeNote: "YYYYMMDD reads the same forwards and backwards",
+        .patternSameTail: "Same-tail date",
+        .patternSameTailNote: "Last two year digits equal the month and the day (e.g. 2012-12-12)",
+        .patternTwin: "Twin month and day",
+        .patternTwinNote: "The month number equals the day number",
+        .patternSquareDay: "Square day",
+        .patternSquareDayNote: "The day of the year is a perfect square",
+        .patternSquareDayDetail: "Day %d of %d · %d²",
+        .patternLeapDay: "Leap day",
+        .patternLeapDayNote: "29 February in a Gregorian leap year",
+        .dateRadarBasis: "Calculated from the Gregorian calendar on this Mac; no external data.",
+
         .ageTooltip: "Age %d–%d · %@",
         .weekTooltip: "Week %d · %@",
 
@@ -372,6 +412,11 @@ enum L10n {
         .goToToday: "Go to today",
 
         .textCalendarSubtitle: "Plain-text Unicode calendars you can copy anywhere",
+        .textClock: "Text Clock",
+        .textClockSubtitle: "A live Unicode clock in the same nine styles",
+        .calendarModeCalendar: "Calendar",
+        .calendarModeClock: "Clock",
+        .textClockHint: "Live · updates every second · copy or export as Markdown",
         .dayLabel: "Day",
         .monthLabel: "Month",
         .yearLabel: "Year",
@@ -407,6 +452,7 @@ enum L10n {
         .forebruary: "万年历",
         .textCalendar: "字符日历",
         .curiositiesTab: "时间异闻",
+        .dateRadarTab: "日期彩蛋",
 
         .today: "今天",
         .thisWeek: "本周",
@@ -498,6 +544,22 @@ enum L10n {
         .moonPhaseWaningCrescent: "残月",
         .curiositiesBasis: "全部由系统时钟在本地计算，并按本地时区显示；不依赖网络或历法数据表。",
 
+        .dateRadarSubtitle: "即将出现的日历彩蛋与规律日期",
+        .patternFriday13: "13 号星期五",
+        .patternFriday13Note: "某个月的 13 号恰好是星期五",
+        .patternPalindrome: "回文日期",
+        .patternPalindromeNote: "YYYYMMDD 正读反读完全一样",
+        .patternSameTail: "年月日同尾",
+        .patternSameTailNote: "年份末两位 = 月 = 日（例如 2012-12-12）",
+        .patternTwin: "月日同数",
+        .patternTwinNote: "月份数字与日期数字相同",
+        .patternSquareDay: "平方日",
+        .patternSquareDayNote: "全年第 N 天恰好是 N 的平方数",
+        .patternSquareDayDetail: "全年第 %d / %d 天 · %d²",
+        .patternLeapDay: "闰日",
+        .patternLeapDayNote: "公历闰年的 2 月 29 日",
+        .dateRadarBasis: "由本机公历规则推算，不依赖外部数据。",
+
         .ageTooltip: "%d–%d 岁 · %@",
         .weekTooltip: "第 %d 周 · %@",
 
@@ -519,6 +581,11 @@ enum L10n {
         .goToToday: "回到今天",
 
         .textCalendarSubtitle: "可复制到任意位置的 Unicode 纯文本日历",
+        .textClock: "字符时钟",
+        .textClockSubtitle: "用同样九种样式实时跳动的字符时钟",
+        .calendarModeCalendar: "日历",
+        .calendarModeClock: "时钟",
+        .textClockHint: "实时跳动 · 每秒更新 · 可复制或导出 Markdown",
         .dayLabel: "日",
         .monthLabel: "月",
         .yearLabel: "年",
