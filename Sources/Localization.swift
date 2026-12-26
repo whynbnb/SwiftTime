@@ -207,6 +207,19 @@ enum LocalizedKey: String {
     case rareMilestoneToday
     case rareMilestoneDaysAgo
     case rareMilestoneBasis
+    case lifeConverterTitle
+    case lifeUnitFullMoons
+    case lifeUnitMarsAge
+    case lifeUnitMarsUnit
+    case lifeUnitMercuryAge
+    case lifeUnitMercuryUnit
+    case lifeUnitHeartbeats
+    case lifeUnitBreaths
+    case lifeUnitBeatsUnit
+    case lifeUnitBreathsUnit
+    case lifeUnitSleep
+    case lifeUnitSleepUnit
+    case lifeConverterBasis
 
     // Curiosities
     case curiositiesSubtitle
@@ -347,6 +360,19 @@ enum L10n {
         .rareMilestoneToday: "Today",
         .rareMilestoneDaysAgo: "%d days ago",
         .rareMilestoneBasis: "Days and months follow the calendar; minutes, hours and seconds count exact elapsed time from 00:00 on your birth date.",
+        .lifeConverterTitle: "Life in Other Units",
+        .lifeUnitFullMoons: "Full moons seen",
+        .lifeUnitMarsAge: "Age on Mars",
+        .lifeUnitMarsUnit: "Mars years",
+        .lifeUnitMercuryAge: "Age on Mercury",
+        .lifeUnitMercuryUnit: "Mercury years",
+        .lifeUnitHeartbeats: "Heartbeats (est.)",
+        .lifeUnitBreaths: "Breaths (est.)",
+        .lifeUnitBeatsUnit: "beats",
+        .lifeUnitBreathsUnit: "breaths",
+        .lifeUnitSleep: "Sleep (est.)",
+        .lifeUnitSleepUnit: "years",
+        .lifeConverterBasis: "Full moons count true full moons since birth. Mars and Mercury ages use sidereal orbital periods (686.98 and 87.9691 Earth days). Heartbeats (72/min), breaths (16/min) and sleep (8 h/day) are estimates.",
 
         .curiositiesSubtitle: "The same moment, written in unusual ways",
         .liveBadge: "Live",
@@ -516,6 +542,19 @@ enum L10n {
         .rareMilestoneToday: "就是今天",
         .rareMilestoneDaysAgo: "已过 %d 天",
         .rareMilestoneBasis: "天数与月份按日历计算；分钟、小时、秒从出生日期零点起按实际流逝时间计算。",
+        .lifeConverterTitle: "人生换算机",
+        .lifeUnitFullMoons: "看过的满月",
+        .lifeUnitMarsAge: "火星年龄",
+        .lifeUnitMarsUnit: "火星年",
+        .lifeUnitMercuryAge: "水星年龄",
+        .lifeUnitMercuryUnit: "水星年",
+        .lifeUnitHeartbeats: "心跳（估算）",
+        .lifeUnitBreaths: "呼吸（估算）",
+        .lifeUnitBeatsUnit: "次",
+        .lifeUnitBreathsUnit: "次",
+        .lifeUnitSleep: "睡眠（估算）",
+        .lifeUnitSleepUnit: "年",
+        .lifeConverterBasis: "满月次数按出生以来的真实满月统计；火星与水星年龄按恒星公转周期（686.98 天与 87.9691 天）换算；心跳（72 次/分）、呼吸（16 次/分）与睡眠（每天 8 小时）为估算值。",
 
         .curiositiesSubtitle: "同一刻时间，在其他计时体系里的样子",
         .liveBadge: "实时",

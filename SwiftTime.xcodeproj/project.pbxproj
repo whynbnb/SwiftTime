@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1B12F351D16F378BC5B7D27E /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 256297B9F6FC054DC238B225 /* AppSettings.swift */; };
 		1FE9DA258D3280D6B0ADC64F /* LifeMilestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180BF35E0F4C5255634E7C0F /* LifeMilestones.swift */; };
+		29696B08912F7E8558B7C80E /* LifeUnits.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC35C779DD47B219C5E46EEB /* LifeUnits.swift */; };
 		363B4D9639CE23094E8BB3CB /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CECAB495465D2A4B8417BD4 /* Localization.swift */; };
 		390D2FE63DDED0E9C1E01631 /* MilestonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB514E79D02489C4375FBC52 /* MilestonesView.swift */; };
 		435AAFFDEEC3740C8D860007 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83EE3AE822E6BE1DFBD239A /* ProgressBarView.swift */; };
@@ -60,6 +61,7 @@
 		AB514E79D02489C4375FBC52 /* MilestonesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestonesView.swift; sourceTree = "<group>"; };
 		B5F0AB948A6A5323801310EC /* DatePatterns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatePatterns.swift; sourceTree = "<group>"; };
 		B83EE3AE822E6BE1DFBD239A /* ProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBarView.swift; sourceTree = "<group>"; };
+		BC35C779DD47B219C5E46EEB /* LifeUnits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeUnits.swift; sourceTree = "<group>"; };
 		CC2AAE9EEED42E096A369244 /* RareMilestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RareMilestones.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -94,6 +96,7 @@
 				6842C53AE7FF1CEFAA6A884D /* ForebruaryView.swift */,
 				180BF35E0F4C5255634E7C0F /* LifeMilestones.swift */,
 				5E2DF6B752337704CC4F7B9A /* LifeTabView.swift */,
+				BC35C779DD47B219C5E46EEB /* LifeUnits.swift */,
 				97C1BC19A3B107BC329B17A6 /* LifeWeeksGridView.swift */,
 				A56A5C7B73D1103091824326 /* LifeYearsGridView.swift */,
 				4B8BD3E7670DB3ED78A28C76 /* LiquidGlass.swift */,
@@ -201,6 +204,7 @@
 				C7AB556D34BA099B09909777 /* ForebruaryView.swift in Sources */,
 				1FE9DA258D3280D6B0ADC64F /* LifeMilestones.swift in Sources */,
 				7F388C6A507722DBE3EE1FA2 /* LifeTabView.swift in Sources */,
+				29696B08912F7E8558B7C80E /* LifeUnits.swift in Sources */,
 				F56B631651A2A4F738524910 /* LifeWeeksGridView.swift in Sources */,
 				F298DCB0B87C5FDBBF24BC58 /* LifeYearsGridView.swift in Sources */,
 				6675B1704A58CD81061545D4 /* LiquidGlass.swift in Sources */,

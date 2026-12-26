@@ -34,7 +34,7 @@
 - Year, month, week and day progress at a glance
 - **Life** tab with **Life in Years** and **Life in Weeks** sub-views; hover a square to highlight it and read its dates
 - Optional Chinese age milestones (三十而立 … 百岁期颐) as colors; the legend respects your expected lifespan
-- **Milestones**: rare once-in-a-lifetime landmarks — day 1,000 to 40,000, 1 billion seconds, 500,000 hours, month 500 / 1,000, a golden birthday and the 100th full moon — with a countdown to the next one
+- **Milestones**: rare once-in-a-lifetime landmarks — day 1,000 to 40,000, 1 billion seconds, 500,000 hours, month 500 / 1,000, a golden birthday and the 100th full moon — with a countdown to the next one, plus a **Life in Other Units** panel (full moons seen, ages on Mars and Mercury, estimated heartbeats, breaths and sleep)
 - **Forebruary**-style perpetual calendar: drag the month window freely, release to snap to the nearest month, live month recognition, clickable chips for months sharing a position, and direct year/month switching
 - **Text Calendar**: copyable plain-text calendars in nine styles (double/single box, rounded, heavy, minimal, pure ASCII, typewriter, circled, sans-serif), with day / month / year controls, date details (single-line or multiline) and Markdown code block export (inspired by Namecheap's Unicode Calendar Generator); switch to **Text Clock** for a live ticking clock in the same nine styles
 - **Curiosities**: live Unix time (decimal and hex), Julian Day, Swatch Internet Time, French decimal time, the Mayan Long Count, and the current moon phase with the next full and new moons — all computed locally with no calendar tables

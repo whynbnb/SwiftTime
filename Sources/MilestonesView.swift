@@ -19,6 +19,7 @@ struct MilestonesView: View {
         let upcoming = entries.filter { $0.delta >= 0 }
         let reached = entries.filter { $0.delta < 0 }.reversed()
         let next = upcoming.first
+        let units = LifeUnitsCalculator.calculate(birthDate: settings.birthDate, now: now)
 
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -36,6 +37,8 @@ struct MilestonesView: View {
                 if !reached.isEmpty {
                     section(title: settings.t(.rareMilestoneReached), entries: Array(reached))
                 }
+
+                converterSection(units)
 
                 Text(settings.t(.rareMilestoneBasis))
                     .font(.system(size: 11))
@@ -186,6 +189,104 @@ struct MilestonesView: View {
         .opacity(isReached ? 0.8 : 1)
     }
 
+    // MARK: - Life in other units
+
+    private func converterSection(_ units: LifeUnits) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(settings.t(.lifeConverterTitle))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundColor(.primary.opacity(0.65))
+
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3),
+                spacing: 12
+            ) {
+                converterCard(
+                    title: settings.t(.lifeUnitFullMoons),
+                    value: formatNumber(units.fullMoonsSeen),
+                    unit: nil,
+                    tint: .pink
+                )
+                converterCard(
+                    title: settings.t(.lifeUnitMarsAge),
+                    value: formatDecimal(units.marsYears),
+                    unit: settings.t(.lifeUnitMarsUnit),
+                    tint: .orange
+                )
+                converterCard(
+                    title: settings.t(.lifeUnitMercuryAge),
+                    value: formatDecimal(units.mercuryYears),
+                    unit: settings.t(.lifeUnitMercuryUnit),
+                    tint: .blue
+                )
+                converterCard(
+                    title: settings.t(.lifeUnitHeartbeats),
+                    value: formatNumber(units.heartbeats),
+                    unit: settings.t(.lifeUnitBeatsUnit),
+                    tint: .red
+                )
+                converterCard(
+                    title: settings.t(.lifeUnitBreaths),
+                    value: formatNumber(units.breaths),
+                    unit: settings.t(.lifeUnitBreathsUnit),
+                    tint: .green
+                )
+                converterCard(
+                    title: settings.t(.lifeUnitSleep),
+                    value: formatDecimal(units.sleepYears),
+                    unit: settings.t(.lifeUnitSleepUnit),
+                    tint: .purple
+                )
+            }
+
+            Text(settings.t(.lifeConverterBasis))
+                .font(.system(size: 11))
+                .foregroundColor(.primary.opacity(0.38))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func converterCard(
+        title: String,
+        value: String,
+        unit: String?,
+        tint: Color
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.system(size: 11.5, weight: .medium))
+                .foregroundColor(.primary.opacity(0.55))
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(value)
+                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .foregroundColor(tint)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+                    .layoutPriority(1)
+
+                if let unit {
+                    Text(unit)
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundColor(.primary.opacity(0.5))
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 82, alignment: .topLeading)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(Color.primary.opacity(0.045))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.06), lineWidth: 1)
+        )
+    }
+
     // MARK: - Formatting
 
     private func title(for milestone: RareMilestone) -> String {
@@ -234,5 +335,13 @@ struct MilestonesView: View {
 
     private func formatNumber(_ value: Int64) -> String {
         value.formatted(.number.locale(settings.locale))
+    }
+
+    private func formatDecimal(_ value: Double) -> String {
+        value.formatted(
+            .number
+                .precision(.fractionLength(1))
+                .locale(settings.locale)
+        )
     }
 }

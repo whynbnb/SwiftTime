@@ -99,6 +99,14 @@ enum MoonPhase {
         return phaseDate(lunation: first + count - 1, offset: 0.5)
     }
 
+    /// Number of full moons strictly after `start` and at or before `end`.
+    static func fullMoonCount(from start: Date, to end: Date) -> Int {
+        guard end > start else { return 0 }
+        let first = firstLunation(after: start, offset: 0.5)
+        let afterEnd = firstLunation(after: end, offset: 0.5)
+        return max(0, afterEnd - first)
+    }
+
     // MARK: - Lunation search
 
     /// Integer lunation index `n` of the first phase (new when offset is 0,
