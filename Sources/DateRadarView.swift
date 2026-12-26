@@ -6,6 +6,7 @@ struct DateRadarView: View {
     @EnvironmentObject private var settings: AppSettings
 
     @State private var now = Date()
+    @State private var doomsdayDate = Date()
     private let timer = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
     private let columns = [
@@ -30,6 +31,8 @@ struct DateRadarView: View {
                         card(entry)
                     }
                 }
+
+                doomsdaySection
 
                 Text(settings.t(.dateRadarBasis))
                     .font(.system(size: 11))
@@ -72,6 +75,210 @@ struct DateRadarView: View {
             Text(settings.t(.dateRadarSubtitle))
                 .font(.system(size: 13))
                 .foregroundColor(.primary.opacity(0.55))
+        }
+    }
+
+    // MARK: - Doomsday trainer
+
+    private var doomsdaySection: some View {
+        let result = DoomsdayCalculator.weekday(for: doomsdayDate, timeZone: .current)
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(settings.t(.doomsdayTitle))
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundColor(.primary)
+
+                    Text(settings.t(.doomsdaySubtitle))
+                        .font(.system(size: 12))
+                        .foregroundColor(.primary.opacity(0.55))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer(minLength: 12)
+
+                HStack(spacing: 8) {
+                    DatePicker("", selection: $doomsdayDate, displayedComponents: .date)
+                        .labelsHidden()
+                        .datePickerStyle(.stepperField)
+                        .frame(width: 140)
+                        .accessibilityLabel(settings.t(.doomsdayDateLabel))
+
+                    Button {
+                        doomsdayDate = Date()
+                    } label: {
+                        Text(settings.t(.today))
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundColor(.primary.opacity(0.9))
+                            .lineLimit(1)
+                            .padding(.horizontal, 12)
+                            .frame(height: 30)
+                            .background(Color.primary.opacity(0.08), in: Capsule())
+                            .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .fixedSize()
+                    .help(settings.t(.goToToday))
+                    .accessibilityLabel(settings.t(.goToToday))
+                }
+            }
+
+            if let result {
+                doomsdayCard(result)
+            }
+        }
+        .environment(\.locale, settings.locale)
+    }
+
+    private func doomsdayCard(_ result: DoomsdayResult) -> some View {
+        let centuryStart = (result.year / 100) * 100
+        let centuryEnd = centuryStart + 99
+        let yearSum = result.yearOfCentury + result.leapYears
+        let signedOffset = result.offset == 0
+            ? "0"
+            : (result.offset > 0 ? "+\(result.offset)" : "\(result.offset)")
+
+        return VStack(alignment: .leading, spacing: 18) {
+            HStack(alignment: .firstTextBaseline, spacing: 14) {
+                Text(weekdayName(result.weekday))
+                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .foregroundColor(.indigo)
+
+                Text(doomsdayDate.formatted(
+                    Date.FormatStyle.dateTime
+                        .year()
+                        .month()
+                        .day()
+                        .locale(settings.locale)
+                ))
+                .font(.system(size: 14, weight: .medium))
+                .foregroundColor(.primary.opacity(0.6))
+
+                Spacer(minLength: 0)
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                stepRow(
+                    1,
+                    settings.t(
+                        .doomsdayStep1,
+                        String(centuryStart),
+                        String(centuryEnd),
+                        weekdayName(result.centuryAnchor)
+                    )
+                )
+                stepRow(
+                    2,
+                    settings.t(
+                        .doomsdayStep2,
+                        result.yearOfCentury,
+                        result.leapYears,
+                        yearSum,
+                        weekdayName(result.doomsdayIndex)
+                    )
+                )
+                stepRow(
+                    3,
+                    settings.t(
+                        .doomsdayStep3,
+                        result.month,
+                        result.anchorDay,
+                        weekdayName(result.doomsdayIndex)
+                    )
+                )
+                stepRow(
+                    4,
+                    settings.t(
+                        .doomsdayStep4,
+                        result.month,
+                        result.anchorDay,
+                        signedOffset,
+                        weekdayName(result.weekday)
+                    )
+                )
+            }
+
+            Divider()
+                .opacity(0.35)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(settings.t(.doomsdayAnchors, String(result.year)))
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundColor(.primary.opacity(0.55))
+
+                LazyVGrid(
+                    columns: [GridItem(.adaptive(minimum: 52), spacing: 6)],
+                    spacing: 6
+                ) {
+                    ForEach(1...12, id: \.self) { month in
+                        let anchor = DoomsdayCalculator.anchorDay(forMonth: month, year: result.year)
+                        let isSelected = month == result.month
+                        Text("\(month)/\(anchor)")
+                            .font(.custom("Menlo", fixedSize: 11.5))
+                            .foregroundColor(isSelected ? .primary : .primary.opacity(0.55))
+                            .padding(.horizontal, 8)
+                            .frame(height: 24)
+                            .background(
+                                Capsule().fill(
+                                    Color.primary.opacity(isSelected ? 0.12 : 0.05)
+                                )
+                            )
+                            .overlay(
+                                Capsule().strokeBorder(
+                                    Color.indigo.opacity(isSelected ? 0.4 : 0),
+                                    lineWidth: 1
+                                )
+                            )
+                    }
+                }
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            Color.indigo.opacity(0.10),
+                            Color.primary.opacity(0.025)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(Color.indigo.opacity(0.16), lineWidth: 1)
+        )
+    }
+
+    private func stepRow(_ number: Int, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("\(number)")
+                .font(.system(size: 10.5, weight: .bold))
+                .foregroundColor(.indigo)
+                .frame(width: 18, height: 18)
+                .background(Circle().fill(Color.indigo.opacity(0.14)))
+
+            Text(text)
+                .font(.system(size: 12))
+                .foregroundColor(.primary.opacity(0.72))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func weekdayName(_ index: Int) -> String {
+        switch ((index % 7) + 7) % 7 {
+        case 0: return settings.t(.weekdaySunday)
+        case 1: return settings.t(.weekdayMonday)
+        case 2: return settings.t(.weekdayTuesday)
+        case 3: return settings.t(.weekdayWednesday)
+        case 4: return settings.t(.weekdayThursday)
+        case 5: return settings.t(.weekdayFriday)
+        default: return settings.t(.weekdaySaturday)
         }
     }
 

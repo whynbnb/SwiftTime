@@ -23,6 +23,7 @@
 		7746FF3D7B102E1F0C2B5677 /* RareMilestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2AAE9EEED42E096A369244 /* RareMilestones.swift */; };
 		7C074B2D2288C973EFACBB58 /* CuriousClocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DE336713ED2DBACBC6D264 /* CuriousClocks.swift */; };
 		7F388C6A507722DBE3EE1FA2 /* LifeTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2DF6B752337704CC4F7B9A /* LifeTabView.swift */; };
+		833F6FFFC561BB058253067C /* Doomsday.swift in Sources */ = {isa = PBXBuildFile; fileRef = A320DB8AB04AE2ADDA454E84 /* Doomsday.swift */; };
 		912D8F79068BBDD2134D3EF2 /* TextCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC0BC524206654F6502DCEC /* TextCalendar.swift */; };
 		A7EA134914F2BE87A53EB6D9 /* TextCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7044A9E4B5DA5A13AB2D3809 /* TextCalendarView.swift */; };
 		A87B3B20441CF97CFE98F540 /* TimeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039DFC75BEA71A9FF8246D8A /* TimeData.swift */; };
@@ -57,6 +58,7 @@
 		97C1BC19A3B107BC329B17A6 /* LifeWeeksGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeWeeksGridView.swift; sourceTree = "<group>"; };
 		9BC0BC524206654F6502DCEC /* TextCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextCalendar.swift; sourceTree = "<group>"; };
 		A0108B35E20D6DC67D4A2514 /* TextClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextClock.swift; sourceTree = "<group>"; };
+		A320DB8AB04AE2ADDA454E84 /* Doomsday.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Doomsday.swift; sourceTree = "<group>"; };
 		A56A5C7B73D1103091824326 /* LifeYearsGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeYearsGridView.swift; sourceTree = "<group>"; };
 		AB514E79D02489C4375FBC52 /* MilestonesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestonesView.swift; sourceTree = "<group>"; };
 		B5F0AB948A6A5323801310EC /* DatePatterns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatePatterns.swift; sourceTree = "<group>"; };
@@ -93,6 +95,7 @@
 				39DE336713ED2DBACBC6D264 /* CuriousClocks.swift */,
 				B5F0AB948A6A5323801310EC /* DatePatterns.swift */,
 				0AC11C3A213E3B45E6522AC0 /* DateRadarView.swift */,
+				A320DB8AB04AE2ADDA454E84 /* Doomsday.swift */,
 				6842C53AE7FF1CEFAA6A884D /* ForebruaryView.swift */,
 				180BF35E0F4C5255634E7C0F /* LifeMilestones.swift */,
 				5E2DF6B752337704CC4F7B9A /* LifeTabView.swift */,
@@ -201,6 +204,7 @@
 				7C074B2D2288C973EFACBB58 /* CuriousClocks.swift in Sources */,
 				4A912E650E42E5FE3CB0F466 /* DatePatterns.swift in Sources */,
 				AF490E936053D7B73436A847 /* DateRadarView.swift in Sources */,
+				833F6FFFC561BB058253067C /* Doomsday.swift in Sources */,
 				C7AB556D34BA099B09909777 /* ForebruaryView.swift in Sources */,
 				1FE9DA258D3280D6B0ADC64F /* LifeMilestones.swift in Sources */,
 				7F388C6A507722DBE3EE1FA2 /* LifeTabView.swift in Sources */,

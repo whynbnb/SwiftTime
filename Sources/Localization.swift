@@ -265,6 +265,21 @@ enum LocalizedKey: String {
     case patternLeapDay
     case patternLeapDayNote
     case dateRadarBasis
+    case doomsdayTitle
+    case doomsdaySubtitle
+    case doomsdayDateLabel
+    case doomsdayStep1
+    case doomsdayStep2
+    case doomsdayStep3
+    case doomsdayStep4
+    case doomsdayAnchors
+    case weekdaySunday
+    case weekdayMonday
+    case weekdayTuesday
+    case weekdayWednesday
+    case weekdayThursday
+    case weekdayFriday
+    case weekdaySaturday
 
     // Grid tooltips
     case ageTooltip
@@ -416,6 +431,21 @@ enum L10n {
         .patternLeapDay: "Leap day",
         .patternLeapDayNote: "29 February in a Gregorian leap year",
         .dateRadarBasis: "Calculated from the Gregorian calendar on this Mac; no external data.",
+        .doomsdayTitle: "Doomsday Trainer",
+        .doomsdaySubtitle: "Work out any date's weekday with Conway's Doomsday algorithm",
+        .doomsdayDateLabel: "Date",
+        .doomsdayStep1: "Century anchor: %@–%@ → %@",
+        .doomsdayStep2: "Year offset: %d + %d = %d → doomsday is %@",
+        .doomsdayStep3: "Month anchor: %d/%d is also %@",
+        .doomsdayStep4: "Shift from %d/%d by %@ days → %@",
+        .doomsdayAnchors: "Doomsday dates in %@",
+        .weekdaySunday: "Sunday",
+        .weekdayMonday: "Monday",
+        .weekdayTuesday: "Tuesday",
+        .weekdayWednesday: "Wednesday",
+        .weekdayThursday: "Thursday",
+        .weekdayFriday: "Friday",
+        .weekdaySaturday: "Saturday",
 
         .ageTooltip: "Age %d–%d · %@",
         .weekTooltip: "Week %d · %@",
@@ -598,6 +628,21 @@ enum L10n {
         .patternLeapDay: "闰日",
         .patternLeapDayNote: "公历闰年的 2 月 29 日",
         .dateRadarBasis: "由本机公历规则推算，不依赖外部数据。",
+        .doomsdayTitle: "Doomsday 心算台",
+        .doomsdaySubtitle: "用康威 Doomsday 算法心算任意日期的星期",
+        .doomsdayDateLabel: "日期",
+        .doomsdayStep1: "世纪锚点：%@–%@ → %@",
+        .doomsdayStep2: "年份偏移：%d + %d = %d → 末日日是 %@",
+        .doomsdayStep3: "本月锚点：%d 月 %d 日也是 %@",
+        .doomsdayStep4: "从 %d 月 %d 日偏移 %@ 天 → %@",
+        .doomsdayAnchors: "%@ 年各月锚点日",
+        .weekdaySunday: "星期日",
+        .weekdayMonday: "星期一",
+        .weekdayTuesday: "星期二",
+        .weekdayWednesday: "星期三",
+        .weekdayThursday: "星期四",
+        .weekdayFriday: "星期五",
+        .weekdaySaturday: "星期六",
 
         .ageTooltip: "%d–%d 岁 · %@",
         .weekTooltip: "第 %d 周 · %@",
