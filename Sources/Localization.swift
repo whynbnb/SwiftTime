@@ -203,8 +203,10 @@ enum LocalizedKey: String {
     case rareMilestoneMonths
     case rareMilestoneGolden
     case rareMilestoneFullMoon
+    case rareMilestoneInOneDay
     case rareMilestoneInDays
     case rareMilestoneToday
+    case rareMilestoneOneDayAgo
     case rareMilestoneDaysAgo
     case rareMilestoneBasis
     case lifeConverterTitle
@@ -371,10 +373,12 @@ enum L10n {
         .rareMilestoneMonths: "Month %@",
         .rareMilestoneGolden: "Golden birthday · age %@",
         .rareMilestoneFullMoon: "Full moon #%@",
+        .rareMilestoneInOneDay: "In 1 day",
         .rareMilestoneInDays: "In %d days",
         .rareMilestoneToday: "Today",
+        .rareMilestoneOneDayAgo: "1 day ago",
         .rareMilestoneDaysAgo: "%d days ago",
-        .rareMilestoneBasis: "Days and months follow the calendar; minutes, hours and seconds count exact elapsed time from 00:00 on your birth date.",
+        .rareMilestoneBasis: "Days and months follow the calendar with your birth day as Day 1; minutes, hours and seconds count exact elapsed time from 00:00 on your birth date.",
         .lifeConverterTitle: "Life in Other Units",
         .lifeUnitFullMoons: "Full moons seen",
         .lifeUnitMarsAge: "Age on Mars",
@@ -435,7 +439,7 @@ enum L10n {
         .doomsdaySubtitle: "Work out any date's weekday with Conway's Doomsday algorithm",
         .doomsdayDateLabel: "Date",
         .doomsdayStep1: "Century anchor: %@–%@ → %@",
-        .doomsdayStep2: "Year offset: %d + %d = %d → doomsday is %@",
+        .doomsdayStep2: "Year offset: %d + %d = %d, added to the anchor → doomsday is %@",
         .doomsdayStep3: "Month anchor: %d/%d is also %@",
         .doomsdayStep4: "Shift from %d/%d by %@ days → %@",
         .doomsdayAnchors: "Doomsday dates in %@",
@@ -568,10 +572,12 @@ enum L10n {
         .rareMilestoneMonths: "第 %@ 个月",
         .rareMilestoneGolden: "黄金生日 · %@ 岁",
         .rareMilestoneFullMoon: "第 %@ 次满月",
+        .rareMilestoneInOneDay: "还有 1 天",
         .rareMilestoneInDays: "还有 %d 天",
         .rareMilestoneToday: "就是今天",
+        .rareMilestoneOneDayAgo: "已过 1 天",
         .rareMilestoneDaysAgo: "已过 %d 天",
-        .rareMilestoneBasis: "天数与月份按日历计算；分钟、小时、秒从出生日期零点起按实际流逝时间计算。",
+        .rareMilestoneBasis: "天数与月份按日历计算，出生当天算第 1 天；分钟、小时、秒从出生日期零点起按实际流逝时间计算。",
         .lifeConverterTitle: "人生换算机",
         .lifeUnitFullMoons: "看过的满月",
         .lifeUnitMarsAge: "火星年龄",
@@ -632,7 +638,7 @@ enum L10n {
         .doomsdaySubtitle: "用康威 Doomsday 算法心算任意日期的星期",
         .doomsdayDateLabel: "日期",
         .doomsdayStep1: "世纪锚点：%@–%@ → %@",
-        .doomsdayStep2: "年份偏移：%d + %d = %d → 末日日是 %@",
+        .doomsdayStep2: "年份偏移：%d + %d = %d，加到世纪锚点 → 末日日是 %@",
         .doomsdayStep3: "本月锚点：%d 月 %d 日也是 %@",
         .doomsdayStep4: "从 %d 月 %d 日偏移 %@ 天 → %@",
         .doomsdayAnchors: "%@ 年各月锚点日",

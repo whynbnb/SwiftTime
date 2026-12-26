@@ -46,7 +46,13 @@ struct DateRadarView: View {
             .frame(maxWidth: 1000, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .onReceive(timer) { now = $0 }
+        .onAppear { now = Date() }
+        .onChange(of: settings.selectedTab) { _, tab in
+            if tab == 7 { now = Date() }
+        }
+        .onReceive(timer) { date in
+            if settings.selectedTab == 7 { now = date }
+        }
     }
 
     // MARK: - Data
@@ -99,11 +105,16 @@ struct DateRadarView: View {
                 Spacer(minLength: 12)
 
                 HStack(spacing: 8) {
-                    DatePicker("", selection: $doomsdayDate, displayedComponents: .date)
-                        .labelsHidden()
-                        .datePickerStyle(.stepperField)
-                        .frame(width: 140)
-                        .accessibilityLabel(settings.t(.doomsdayDateLabel))
+                    DatePicker(
+                        "",
+                        selection: $doomsdayDate,
+                        in: doomsdayDateRange,
+                        displayedComponents: .date
+                    )
+                    .labelsHidden()
+                    .datePickerStyle(.stepperField)
+                    .frame(width: 140)
+                    .accessibilityLabel(settings.t(.doomsdayDateLabel))
 
                     Button {
                         doomsdayDate = Date()
@@ -129,6 +140,19 @@ struct DateRadarView: View {
             }
         }
         .environment(\.locale, settings.locale)
+    }
+
+    /// Foundation's Gregorian calendar switches from the Julian calendar in
+    /// October 1582; start at 1 January 1583 so the picker and the algorithm
+    /// agree on every selectable date.
+    private var doomsdayDateRange: ClosedRange<Date> {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        let lower = calendar.date(from: DateComponents(year: 1583, month: 1, day: 1))
+            ?? .distantPast
+        let upper = calendar.date(from: DateComponents(year: 9_999, month: 12, day: 31))
+            ?? .distantFuture
+        return lower...upper
     }
 
     private func doomsdayCard(_ result: DoomsdayResult) -> some View {
@@ -406,8 +430,14 @@ struct DateRadarView: View {
     private func statusText(for delta: Int) -> String {
         if delta == 0 {
             return settings.t(.rareMilestoneToday)
+        } else if delta == 1 {
+            return settings.t(.rareMilestoneInOneDay)
+        } else if delta > 1 {
+            return settings.t(.rareMilestoneInDays, delta)
+        } else if delta == -1 {
+            return settings.t(.rareMilestoneOneDayAgo)
         }
-        return settings.t(.rareMilestoneInDays, delta)
+        return settings.t(.rareMilestoneDaysAgo, -delta)
     }
 
     private func formattedDate(_ date: Date) -> String {

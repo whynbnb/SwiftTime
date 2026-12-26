@@ -39,7 +39,13 @@ struct CuriositiesView: View {
             .frame(maxWidth: 1000, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .onReceive(timer) { now = $0 }
+        .onAppear { now = Date() }
+        .onChange(of: settings.selectedTab) { _, tab in
+            if tab == 6 { now = Date() }
+        }
+        .onReceive(timer) { date in
+            if settings.selectedTab == 6 { now = date }
+        }
     }
 
     // MARK: - Header

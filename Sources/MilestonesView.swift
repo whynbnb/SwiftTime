@@ -52,7 +52,13 @@ struct MilestonesView: View {
             .frame(maxWidth: 940, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .onReceive(timer) { now = $0 }
+        .onAppear { now = Date() }
+        .onChange(of: settings.selectedTab) { _, tab in
+            if tab == 5 { now = Date() }
+        }
+        .onReceive(timer) { date in
+            if settings.selectedTab == 5 { now = date }
+        }
     }
 
     // MARK: - Data
@@ -311,8 +317,12 @@ struct MilestonesView: View {
     private func statusText(for entry: Entry) -> String {
         if entry.delta == 0 {
             return settings.t(.rareMilestoneToday)
-        } else if entry.delta > 0 {
+        } else if entry.delta == 1 {
+            return settings.t(.rareMilestoneInOneDay)
+        } else if entry.delta > 1 {
             return settings.t(.rareMilestoneInDays, entry.delta)
+        } else if entry.delta == -1 {
+            return settings.t(.rareMilestoneOneDayAgo)
         }
         return settings.t(.rareMilestoneDaysAgo, -entry.delta)
     }

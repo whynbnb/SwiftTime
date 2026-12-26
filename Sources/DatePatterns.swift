@@ -78,6 +78,7 @@ enum DatePatterns {
         let parts = calendar.dateComponents([.year, .month], from: start)
         var year = parts.year ?? 1970
         var month = parts.month ?? 1
+        guard (1...9_999).contains(year) else { return nil }
 
         for _ in 0..<240 {
             if let candidate = makeDate(year: year, month: month, day: 13, calendar: calendar),
@@ -100,6 +101,7 @@ enum DatePatterns {
     static func nextPalindromeDate(from start: Date, calendar: Calendar) -> Date? {
         let parts = calendar.dateComponents([.year], from: start)
         let startYear = parts.year ?? 1970
+        guard (1...9_999).contains(startYear) else { return nil }
         let endYear = min(9_999, startYear + 1_000)
 
         for year in startYear...endYear {
@@ -125,6 +127,7 @@ enum DatePatterns {
     static func nextSameTailDate(from start: Date, calendar: Calendar) -> Date? {
         let parts = calendar.dateComponents([.year], from: start)
         let startYear = parts.year ?? 1970
+        guard (1...9_999).contains(startYear) else { return nil }
         let endYear = min(9_999, startYear + 200)
 
         for year in startYear...endYear {
@@ -176,6 +179,7 @@ enum DatePatterns {
     static func nextLeapDay(from start: Date, calendar: Calendar) -> Date? {
         let parts = calendar.dateComponents([.year], from: start)
         let startYear = parts.year ?? 1970
+        guard (1...9_999).contains(startYear) else { return nil }
         let endYear = min(9_999, startYear + 12)
 
         for year in startYear...endYear where isLeapYear(year) {

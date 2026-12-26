@@ -128,10 +128,15 @@ struct TextCalendarView: View {
         .onChange(of: month) { _, _ in clampDay() }
         .onChange(of: year) { _, _ in clampDay() }
         .onChange(of: modeRaw) { _, _ in
+            copyResetTask?.cancel()
+            copiedKind = nil
             if mode == .clock { now = Date() }
         }
+        .onChange(of: settings.selectedTab) { _, tab in
+            if tab == 4, mode == .clock { now = Date() }
+        }
         .onReceive(clockTimer) { date in
-            if mode == .clock { now = date }
+            if mode == .clock, settings.selectedTab == 4 { now = date }
         }
         .onDisappear {
             copyResetTask?.cancel()
