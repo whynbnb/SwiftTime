@@ -6,13 +6,15 @@ struct ProgressBarView: View {
     let color: Color
 
     var body: some View {
+        let value = progress.isFinite ? min(max(progress, 0), 1) : 0
+
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(title)
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.secondary)
                 Spacer()
-                Text(String(format: "%.2f%%", progress * 100))
+                Text(String(format: "%.2f%%", value * 100))
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundColor(color)
             }
@@ -30,7 +32,7 @@ struct ProgressBarView: View {
                                 endPoint: .trailing
                             )
                         )
-                        .frame(width: geometry.size.width * progress)
+                        .frame(width: geometry.size.width * value)
                 }
             }
             .frame(height: 12)

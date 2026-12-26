@@ -48,7 +48,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
 
         if let window = NSApp.windows.first {
-            window.setContentSize(NSSize(width: 1200, height: 900))
+            let visible = (window.screen ?? NSScreen.main)?.visibleFrame
+                ?? NSRect(x: 0, y: 0, width: 1200, height: 900)
+            window.setContentSize(NSSize(
+                width: min(1200, visible.width),
+                height: min(900, visible.height)
+            ))
+            window.contentMinSize = NSSize(width: 860, height: 620)
             window.makeKeyAndOrderFront(nil)
             window.center()
         }

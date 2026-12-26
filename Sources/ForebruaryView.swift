@@ -447,6 +447,7 @@ struct ForebruaryView: View {
             saveState()
         } else {
             calibrateWindowToAnchor(animated: false)
+            saveState()
         }
     }
 
@@ -623,7 +624,9 @@ struct ForebruaryView: View {
     }
 
     private func stepYear(_ delta: Int) {
-        year += delta
+        let target = min(9999, max(1, year + delta))
+        guard target != year else { return }
+        year = target
         calibrateWindowToAnchor(animated: true)
     }
 

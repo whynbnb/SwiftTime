@@ -6,6 +6,11 @@ import Combine
 final class AppSettings: ObservableObject {
     @Published var birthDate: Date {
         didSet {
+            let normalized = Self.normalizedBirthDate(birthDate)
+            if normalized != birthDate {
+                birthDate = normalized
+                return
+            }
             defaults.set(birthDate.timeIntervalSince1970, forKey: Keys.birthDate)
         }
     }
@@ -74,13 +79,18 @@ final class AppSettings: ObservableObject {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 
+        let now = Date()
+        let storedBirthDate: Date
         if let stamp = defaults.object(forKey: Keys.birthDate) as? Double {
-            birthDate = Date(timeIntervalSince1970: stamp)
+            storedBirthDate = Self.normalizedBirthDate(Date(timeIntervalSince1970: stamp), now: now)
         } else {
-            let fallback = Calendar.current.date(byAdding: .year, value: -30, to: Date()) ?? Date()
-            birthDate = fallback
-            defaults.set(fallback.timeIntervalSince1970, forKey: Keys.birthDate)
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = .current
+            let fallback = calendar.date(byAdding: .year, value: -30, to: now) ?? now
+            storedBirthDate = Self.normalizedBirthDate(fallback, now: now)
         }
+        birthDate = storedBirthDate
+        defaults.set(storedBirthDate.timeIntervalSince1970, forKey: Keys.birthDate)
 
         let savedLifespan = defaults.object(forKey: Keys.expectedLifespan) as? Int ?? 100
         expectedLifespan = min(max(savedLifespan, 1), 120)
@@ -92,8 +102,20 @@ final class AppSettings: ObservableObject {
         selectedTab = min(max(defaults.object(forKey: Keys.selectedTab) as? Int ?? 0, 0), 4)
     }
 
+    /// Keeps the birth date at the start of a calendar day and never in the future.
+    private static func normalizedBirthDate(_ date: Date, now: Date = Date()) -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        return calendar.startOfDay(for: min(date, now))
+    }
+
     var timeData: TimeData {
-        TimeData(birthDate: birthDate, expectedLifespan: expectedLifespan)
+        TimeData(
+            birthDate: birthDate,
+            expectedLifespan: expectedLifespan,
+            weekStart: weekStart,
+            now: Date()
+        )
     }
 
     /// Locale matching the selected language, used for dates and numbers.

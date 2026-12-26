@@ -84,7 +84,7 @@ struct LifeYearsGridView: View {
                             size: 20,
                             cornerRadius: 3
                         )
-                        Text(settings.t(.remainingYears, totalYears - yearsLived))
+                        Text(settings.t(.remainingYears, max(0, totalYears - yearsLived)))
                             .font(.system(size: 13))
                             .foregroundColor(.primary.opacity(0.8))
                     }
@@ -123,7 +123,8 @@ struct LifeYearsGridView: View {
 
     /// The calendar time covered by one square: one year of life.
     private func yearTooltip(_ index: Int) -> String? {
-        let calendar = Calendar.current
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
         guard
             let start = calendar.date(byAdding: .year, value: index, to: settings.birthDate),
             let next = calendar.date(byAdding: .year, value: 1, to: start),

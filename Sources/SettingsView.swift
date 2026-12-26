@@ -24,6 +24,7 @@ struct SettingsView: View {
                     DatePicker(
                         settings.t(.birthDate),
                         selection: $settings.birthDate,
+                        in: ...Date(),
                         displayedComponents: .date
                     )
                     .datePickerStyle(.graphical)

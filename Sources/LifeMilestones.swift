@@ -69,9 +69,12 @@ enum LifeMilestonePalette {
         return lived ? base : base.opacity(0.12)
     }
 
-    /// Weeks are counted from birth, 52 per year.
+    /// Weeks are counted from birth using the average Gregorian year length,
+    /// so leap days do not push age bands ahead of anniversaries.
     static func color(forWeek week: Int, lived: Bool, milestonesEnabled: Bool) -> Color {
-        color(forAge: week / 52, lived: lived, milestonesEnabled: milestonesEnabled)
+        let weeksPerYear = 365.2425 / 7.0
+        let age = Int(Double(max(week, 0)) / weeksPerYear)
+        return color(forAge: age, lived: lived, milestonesEnabled: milestonesEnabled)
     }
 }
 

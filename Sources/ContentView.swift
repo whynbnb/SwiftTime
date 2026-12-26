@@ -191,13 +191,13 @@ struct ContentView: View {
 
                 StatCard(
                     title: settings.t(.daysLived),
-                    value: "\(Int(timeData.age * 365.25))",
+                    value: "\(timeData.daysLived)",
                     color: .green
                 )
 
                 StatCard(
                     title: settings.t(.daysRemaining),
-                    value: "\(Int(Double(settings.expectedLifespan) * 365.25 - timeData.age * 365.25))",
+                    value: "\(timeData.daysRemaining)",
                     color: .orange
                 )
             }

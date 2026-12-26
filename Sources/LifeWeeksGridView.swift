@@ -108,7 +108,7 @@ struct LifeWeeksGridView: View {
                                 size: 16,
                                 cornerRadius: 2
                             )
-                            Text(settings.t(.remainingWeeks, totalWeeks - weeksLived))
+                            Text(settings.t(.remainingWeeks, max(0, totalWeeks - weeksLived)))
                                 .font(.system(size: 13))
                                 .foregroundColor(.primary.opacity(0.8))
                         }
@@ -161,7 +161,8 @@ struct LifeWeeksGridView: View {
 
     /// The calendar time covered by one square: one week of life.
     private func weekTooltip(_ index: Int) -> String? {
-        let calendar = Calendar.current
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
         guard
             let start = calendar.date(byAdding: .weekOfYear, value: index, to: settings.birthDate),
             let end = calendar.date(byAdding: .day, value: 6, to: start)

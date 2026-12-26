@@ -6,9 +6,15 @@ import AppKit
 struct TextCalendarView: View {
     @EnvironmentObject private var settings: AppSettings
 
-    @State private var year: Int = TextCalendarView.today.year
-    @State private var month: Int = TextCalendarView.today.month
-    @State private var day: Int = TextCalendarView.today.day
+    @AppStorage("swifttime.textCalendar.year")
+    private var year = TextCalendarView.today.year
+
+    @AppStorage("swifttime.textCalendar.month")
+    private var month = TextCalendarView.today.month
+
+    @AppStorage("swifttime.textCalendar.day")
+    private var day = TextCalendarView.today.day
+
     @State private var copiedKind: CopyKind?
     @State private var copyResetTask: Task<Void, Never>?
 
@@ -80,9 +86,13 @@ struct TextCalendarView: View {
             .frame(maxWidth: 760)
             .frame(maxWidth: .infinity)
         }
+        .onAppear { clampDate() }
         .onChange(of: month) { _, _ in clampDay() }
         .onChange(of: year) { _, _ in clampDay() }
-        .onDisappear { copyResetTask?.cancel() }
+        .onDisappear {
+            copyResetTask?.cancel()
+            copiedKind = nil
+        }
     }
 
     // MARK: - Header
@@ -369,11 +379,15 @@ struct TextCalendarView: View {
         return date.formatted(.dateTime.month(.wide).locale(settings.locale))
     }
 
+    private func clampDate() {
+        year = min(max(year, 1900), 2100)
+        month = min(max(month, 1), 12)
+        clampDay()
+    }
+
     private func clampDay() {
         let maximum = TextCalendarGenerator.daysInMonth(year: year, month: month)
-        if day > maximum {
-            day = maximum
-        }
+        day = min(max(day, 1), maximum)
     }
 
     private func resetToToday() {
