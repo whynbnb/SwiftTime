@@ -30,6 +30,12 @@ struct ContentView: View {
                     }
                     .tag(1)
 
+                MilestonesView()
+                    .tabItem {
+                        Label(settings.t(.milestonesTab), systemImage: "flag.checkered")
+                    }
+                    .tag(5)
+
                 ForebruaryView()
                     .tabItem {
                         Label(settings.t(.forebruary), systemImage: "calendar.badge.clock")

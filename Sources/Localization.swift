@@ -90,6 +90,7 @@ enum LocalizedKey: String {
     case life
     case lifeInYears
     case lifeInWeeks
+    case milestonesTab
     case forebruary
     case textCalendar
 
@@ -183,6 +184,23 @@ enum LocalizedKey: String {
     case milestoneEighty
     case milestoneHundred
 
+    // Rare life milestones
+    case rareMilestonesSubtitle
+    case rareMilestoneNext
+    case rareMilestoneUpcoming
+    case rareMilestoneReached
+    case rareMilestoneDay
+    case rareMilestoneMinutes
+    case rareMilestoneHours
+    case rareMilestoneSeconds
+    case rareMilestoneMonths
+    case rareMilestoneGolden
+    case rareMilestoneFullMoon
+    case rareMilestoneInDays
+    case rareMilestoneToday
+    case rareMilestoneDaysAgo
+    case rareMilestoneBasis
+
     // Grid tooltips
     case ageTooltip
     case weekTooltip
@@ -209,6 +227,7 @@ enum L10n {
         .life: "Life",
         .lifeInYears: "Life in Years",
         .lifeInWeeks: "Life in Weeks",
+        .milestonesTab: "Milestones",
         .forebruary: "Forebruary",
         .textCalendar: "Text Calendar",
 
@@ -258,6 +277,22 @@ enum L10n {
         .milestoneSeventy: "Rare Longevity",
         .milestoneEighty: "Venerable Age",
         .milestoneHundred: "A Century",
+
+        .rareMilestonesSubtitle: "Landmarks that happen only once in a lifetime",
+        .rareMilestoneNext: "Next milestone",
+        .rareMilestoneUpcoming: "Upcoming",
+        .rareMilestoneReached: "Already reached",
+        .rareMilestoneDay: "Day %@",
+        .rareMilestoneMinutes: "%@ minutes alive",
+        .rareMilestoneHours: "%@ hours alive",
+        .rareMilestoneSeconds: "%@ seconds alive",
+        .rareMilestoneMonths: "Month %@",
+        .rareMilestoneGolden: "Golden birthday · age %@",
+        .rareMilestoneFullMoon: "Full moon #%@",
+        .rareMilestoneInDays: "In %d days",
+        .rareMilestoneToday: "Today",
+        .rareMilestoneDaysAgo: "%d days ago",
+        .rareMilestoneBasis: "Days and months follow the calendar; minutes, hours and seconds count exact elapsed time from 00:00 on your birth date.",
 
         .ageTooltip: "Age %d–%d · %@",
         .weekTooltip: "Week %d · %@",
@@ -311,6 +346,7 @@ enum L10n {
         .life: "人生",
         .lifeInYears: "人生年表",
         .lifeInWeeks: "人生周表",
+        .milestonesTab: "里程碑",
         .forebruary: "万年历",
         .textCalendar: "字符日历",
 
@@ -360,6 +396,22 @@ enum L10n {
         .milestoneSeventy: "古稀",
         .milestoneEighty: "耄耋",
         .milestoneHundred: "期颐",
+
+        .rareMilestonesSubtitle: "一生只发生一次的稀有节点",
+        .rareMilestoneNext: "下一个里程碑",
+        .rareMilestoneUpcoming: "即将到来",
+        .rareMilestoneReached: "已经历",
+        .rareMilestoneDay: "人生第 %@ 天",
+        .rareMilestoneMinutes: "活满 %@ 分钟",
+        .rareMilestoneHours: "活满 %@ 小时",
+        .rareMilestoneSeconds: "活满 %@ 秒",
+        .rareMilestoneMonths: "第 %@ 个月",
+        .rareMilestoneGolden: "黄金生日 · %@ 岁",
+        .rareMilestoneFullMoon: "第 %@ 次满月",
+        .rareMilestoneInDays: "还有 %d 天",
+        .rareMilestoneToday: "就是今天",
+        .rareMilestoneDaysAgo: "已过 %d 天",
+        .rareMilestoneBasis: "天数与月份按日历计算；分钟、小时、秒从出生日期零点起按实际流逝时间计算。",
 
         .ageTooltip: "%d–%d 岁 · %@",
         .weekTooltip: "第 %d 周 · %@",
