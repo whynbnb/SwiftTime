@@ -93,6 +93,7 @@ enum LocalizedKey: String {
     case milestonesTab
     case forebruary
     case textCalendar
+    case curiositiesTab
 
     // Overview
     case today
@@ -201,6 +202,34 @@ enum LocalizedKey: String {
     case rareMilestoneDaysAgo
     case rareMilestoneBasis
 
+    // Curiosities
+    case curiositiesSubtitle
+    case liveBadge
+    case unixTime
+    case unixTimeNote
+    case julianDay
+    case julianDayNote
+    case swatchTime
+    case swatchTimeNote
+    case decimalTime
+    case decimalTimeNote
+    case mayanLongCount
+    case mayanLongCountNote
+    case moonPhase
+    case moonPhaseIllumination
+    case moonPhaseAge
+    case nextFullMoon
+    case nextNewMoon
+    case moonPhaseNew
+    case moonPhaseWaxingCrescent
+    case moonPhaseFirstQuarter
+    case moonPhaseWaxingGibbous
+    case moonPhaseFull
+    case moonPhaseWaningGibbous
+    case moonPhaseLastQuarter
+    case moonPhaseWaningCrescent
+    case curiositiesBasis
+
     // Grid tooltips
     case ageTooltip
     case weekTooltip
@@ -230,6 +259,7 @@ enum L10n {
         .milestonesTab: "Milestones",
         .forebruary: "Forebruary",
         .textCalendar: "Text Calendar",
+        .curiositiesTab: "Curiosities",
 
         .today: "Today",
         .thisWeek: "This Week",
@@ -294,6 +324,33 @@ enum L10n {
         .rareMilestoneDaysAgo: "%d days ago",
         .rareMilestoneBasis: "Days and months follow the calendar; minutes, hours and seconds count exact elapsed time from 00:00 on your birth date.",
 
+        .curiositiesSubtitle: "The same moment, written in unusual ways",
+        .liveBadge: "Live",
+        .unixTime: "Unix Time",
+        .unixTimeNote: "Seconds since 1970-01-01 00:00 UTC",
+        .julianDay: "Julian Day",
+        .julianDayNote: "Astronomical day number, noon-based, UTC",
+        .swatchTime: "Swatch Internet Time",
+        .swatchTimeNote: "Biel Mean Time, UTC+1 · 1000 beats per day",
+        .decimalTime: "French Decimal Time",
+        .decimalTimeNote: "Local civil time · 10 hours × 100 minutes × 100 seconds",
+        .mayanLongCount: "Mayan Long Count",
+        .mayanLongCountNote: "GMT correlation 584283 · today's local date",
+        .moonPhase: "Moon Phase",
+        .moonPhaseIllumination: "%d%% illuminated",
+        .moonPhaseAge: "Moon age %@ days",
+        .nextFullMoon: "Next full moon",
+        .nextNewMoon: "Next new moon",
+        .moonPhaseNew: "New Moon",
+        .moonPhaseWaxingCrescent: "Waxing Crescent",
+        .moonPhaseFirstQuarter: "First Quarter",
+        .moonPhaseWaxingGibbous: "Waxing Gibbous",
+        .moonPhaseFull: "Full Moon",
+        .moonPhaseWaningGibbous: "Waning Gibbous",
+        .moonPhaseLastQuarter: "Last Quarter",
+        .moonPhaseWaningCrescent: "Waning Crescent",
+        .curiositiesBasis: "Computed locally from your system clock in your local time zone; no network or calendar tables are needed.",
+
         .ageTooltip: "Age %d–%d · %@",
         .weekTooltip: "Week %d · %@",
 
@@ -349,6 +406,7 @@ enum L10n {
         .milestonesTab: "里程碑",
         .forebruary: "万年历",
         .textCalendar: "字符日历",
+        .curiositiesTab: "时间异闻",
 
         .today: "今天",
         .thisWeek: "本周",
@@ -412,6 +470,33 @@ enum L10n {
         .rareMilestoneToday: "就是今天",
         .rareMilestoneDaysAgo: "已过 %d 天",
         .rareMilestoneBasis: "天数与月份按日历计算；分钟、小时、秒从出生日期零点起按实际流逝时间计算。",
+
+        .curiositiesSubtitle: "同一刻时间，在其他计时体系里的样子",
+        .liveBadge: "实时",
+        .unixTime: "Unix 时间戳",
+        .unixTimeNote: "自 1970-01-01 00:00 UTC 起的秒数",
+        .julianDay: "儒略日",
+        .julianDayNote: "天文学日数，以 UTC 正午为分界",
+        .swatchTime: "Swatch 互联网时间",
+        .swatchTimeNote: "比尔平均时间 UTC+1 · 每天 1000 拍",
+        .decimalTime: "法国十进制时间",
+        .decimalTimeNote: "本地民用时间 · 每天 10 小时 × 100 分钟 × 100 秒",
+        .mayanLongCount: "玛雅长纪历",
+        .mayanLongCountNote: "GMT 相关系数 584283 · 按本地当日日期",
+        .moonPhase: "今夜月相",
+        .moonPhaseIllumination: "亮面 %d%%",
+        .moonPhaseAge: "月龄 %@ 天",
+        .nextFullMoon: "下次满月",
+        .nextNewMoon: "下次新月",
+        .moonPhaseNew: "新月",
+        .moonPhaseWaxingCrescent: "蛾眉月",
+        .moonPhaseFirstQuarter: "上弦月",
+        .moonPhaseWaxingGibbous: "盈凸月",
+        .moonPhaseFull: "满月",
+        .moonPhaseWaningGibbous: "亏凸月",
+        .moonPhaseLastQuarter: "下弦月",
+        .moonPhaseWaningCrescent: "残月",
+        .curiositiesBasis: "全部由系统时钟在本地计算，并按本地时区显示；不依赖网络或历法数据表。",
 
         .ageTooltip: "%d–%d 岁 · %@",
         .weekTooltip: "第 %d 周 · %@",

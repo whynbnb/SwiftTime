@@ -37,6 +37,7 @@
 - **Milestones**: rare once-in-a-lifetime landmarks — day 1,000 to 40,000, 1 billion seconds, 500,000 hours, month 500 / 1,000, a golden birthday and the 100th full moon — with a countdown to the next one
 - **Forebruary**-style perpetual calendar: drag the month window freely, release to snap to the nearest month, live month recognition, clickable chips for months sharing a position, and direct year/month switching
 - **Text Calendar**: copyable plain-text calendars in nine styles (double/single box, rounded, heavy, minimal, pure ASCII, typewriter, circled, sans-serif), with day / month / year controls, date details (single-line or multiline) and Markdown code block export (inspired by Namecheap's Unicode Calendar Generator)
+- **Curiosities**: live Unix time (decimal and hex), Julian Day, Swatch Internet Time, French decimal time, the Mayan Long Count, and the current moon phase with the next full and new moons — all computed locally with no calendar tables
 - Language: System / 中文 / English. Theme: System / Light / Dark. Week starts on Sunday or Monday
 - Remembers the selected tab and Life sub-view, Forebruary year, month and window position, and the text calendar date, style and options
 

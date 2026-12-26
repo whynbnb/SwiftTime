@@ -75,7 +75,7 @@ final class AppSettings: ObservableObject {
 
     /// Tab tags in use. Tag 2 belonged to the former standalone Weeks tab and
     /// is migrated to the combined Life tab in `init`.
-    private static let allowedTabs: Set<Int> = [0, 1, 3, 4, 5]
+    private static let allowedTabs: Set<Int> = [0, 1, 3, 4, 5, 6]
 
     private enum Keys {
         static let birthDate = "swifttime.birthDate"

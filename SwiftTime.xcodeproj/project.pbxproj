@@ -13,11 +13,13 @@
 		390D2FE63DDED0E9C1E01631 /* MilestonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB514E79D02489C4375FBC52 /* MilestonesView.swift */; };
 		435AAFFDEEC3740C8D860007 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83EE3AE822E6BE1DFBD239A /* ProgressBarView.swift */; };
 		4D25CE6FB6B80E63A2D49F9E /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F28D391F812919F934F38FC /* AboutView.swift */; };
+		58807834891CB9B73BC0FEEA /* CuriositiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5480A3D9C7E8C8872FD1C5D7 /* CuriositiesView.swift */; };
 		5F35FBFA1A719DB6A3597653 /* MoonPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D8AE7863B51F56409864430 /* MoonPhase.swift */; };
 		6675B1704A58CD81061545D4 /* LiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8BD3E7670DB3ED78A28C76 /* LiquidGlass.swift */; };
 		678636F4C085979E7119D8C8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69BF073B878E2886CF6F3938 /* Assets.xcassets */; };
 		6D838661723012FF2B02D990 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773468203E4E39469BB3E0A4 /* SettingsView.swift */; };
 		7746FF3D7B102E1F0C2B5677 /* RareMilestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2AAE9EEED42E096A369244 /* RareMilestones.swift */; };
+		7C074B2D2288C973EFACBB58 /* CuriousClocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DE336713ED2DBACBC6D264 /* CuriousClocks.swift */; };
 		7F388C6A507722DBE3EE1FA2 /* LifeTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2DF6B752337704CC4F7B9A /* LifeTabView.swift */; };
 		912D8F79068BBDD2134D3EF2 /* TextCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC0BC524206654F6502DCEC /* TextCalendar.swift */; };
 		A7EA134914F2BE87A53EB6D9 /* TextCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7044A9E4B5DA5A13AB2D3809 /* TextCalendarView.swift */; };
@@ -34,8 +36,10 @@
 		178D1B613453A3839BEFE12E /* SwiftTimeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftTimeApp.swift; sourceTree = "<group>"; };
 		180BF35E0F4C5255634E7C0F /* LifeMilestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeMilestones.swift; sourceTree = "<group>"; };
 		256297B9F6FC054DC238B225 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		39DE336713ED2DBACBC6D264 /* CuriousClocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuriousClocks.swift; sourceTree = "<group>"; };
 		3CECAB495465D2A4B8417BD4 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		4B8BD3E7670DB3ED78A28C76 /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
+		5480A3D9C7E8C8872FD1C5D7 /* CuriositiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuriositiesView.swift; sourceTree = "<group>"; };
 		5E2DF6B752337704CC4F7B9A /* LifeTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeTabView.swift; sourceTree = "<group>"; };
 		5F28D391F812919F934F38FC /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		6842C53AE7FF1CEFAA6A884D /* ForebruaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForebruaryView.swift; sourceTree = "<group>"; };
@@ -77,6 +81,8 @@
 				5F28D391F812919F934F38FC /* AboutView.swift */,
 				256297B9F6FC054DC238B225 /* AppSettings.swift */,
 				77C6E968C8A22D16A6FE03EC /* ContentView.swift */,
+				5480A3D9C7E8C8872FD1C5D7 /* CuriositiesView.swift */,
+				39DE336713ED2DBACBC6D264 /* CuriousClocks.swift */,
 				6842C53AE7FF1CEFAA6A884D /* ForebruaryView.swift */,
 				180BF35E0F4C5255634E7C0F /* LifeMilestones.swift */,
 				5E2DF6B752337704CC4F7B9A /* LifeTabView.swift */,
@@ -179,6 +185,8 @@
 				4D25CE6FB6B80E63A2D49F9E /* AboutView.swift in Sources */,
 				1B12F351D16F378BC5B7D27E /* AppSettings.swift in Sources */,
 				B09CBEF455941ABCAF8BD18D /* ContentView.swift in Sources */,
+				58807834891CB9B73BC0FEEA /* CuriositiesView.swift in Sources */,
+				7C074B2D2288C973EFACBB58 /* CuriousClocks.swift in Sources */,
 				C7AB556D34BA099B09909777 /* ForebruaryView.swift in Sources */,
 				1FE9DA258D3280D6B0ADC64F /* LifeMilestones.swift in Sources */,
 				7F388C6A507722DBE3EE1FA2 /* LifeTabView.swift in Sources */,

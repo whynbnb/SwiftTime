@@ -47,6 +47,12 @@ struct ContentView: View {
                         Label(settings.t(.textCalendar), systemImage: "doc.plaintext")
                     }
                     .tag(4)
+
+                CuriositiesView()
+                    .tabItem {
+                        Label(settings.t(.curiositiesTab), systemImage: "clock.arrow.circlepath")
+                    }
+                    .tag(6)
             }
             .id(settings.language)
         }
